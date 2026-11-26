@@ -102,6 +102,7 @@ that survive closing the terminal, with windows (tabs) and panes (splits).
 | `prefix q` + number | jump to the pane with that number (shown for 3s) |
 | `prefix H/J/K/L` | resize the pane by 5 cells, repeat the key to keep going (or drag the border) |
 | `prefix T` | name the pane, shown in its label (empty: back to the command) |
+| `prefix !` / `prefix B` | move the pane to its own window / bring a window's pane back next to this one (asks for the window number) |
 | `prefix z` | zoom the pane in / out |
 | `prefix x` | close the pane (or `exit`) |
 | `prefix X` | kill the session (asks first); you land in another session |
