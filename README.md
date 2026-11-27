@@ -146,6 +146,7 @@ DOT_PM=brew bash install.sh work       # force a package manager
 | [chrome-devtools-mcp](packages/chrome-devtools-mcp/README.md) | Chrome DevTools MCP, lets Claude Code drive Chrome and take screenshots |
 | [chafa](packages/chafa/README.md) | chafa, shows images in the terminal (also inside tmux) |
 | [grafana-mcp](packages/grafana-mcp/README.md) | Grafana MCP, lets Claude Code query Grafana (servers added per machine) |
+| [grafana-kiosk](packages/grafana-kiosk/README.md) | Grafana Kiosk, shows a Grafana dashboard full screen in Chrome |
 | [cloudflared](packages/cloudflared/README.md) | cloudflared, exposes a local server on a public URL (Cloudflare Tunnel) |
 | [nordpass](packages/nordpass/README.md) | NordPass, password manager |
 | [btop](packages/btop/README.md) | btop, terminal resource monitor |

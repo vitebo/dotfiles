@@ -8,4 +8,5 @@ package kubectl
 package helm
 package aws-vpn-client
 package grafana-mcp
+package grafana-kiosk
 package nordpass

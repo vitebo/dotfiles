@@ -1,0 +1,9 @@
+# ~/.config/mise/conf.d/grafana-kiosk.toml -> packages/grafana-kiosk/config/mise.toml
+#
+# Grafana Kiosk as a mise tool (mise loads ~/.config/mise/conf.d/*.toml): a Go
+# binary taken from the project's GitHub releases (it isn't in Homebrew). The
+# release binary is named after the platform (grafana-kiosk.darwin.arm64), so `bin`
+# installs it as plain `grafana-kiosk`.
+
+[tools]
+"github:grafana/grafana-kiosk" = { version = "latest", bin = "grafana-kiosk" }
