@@ -18,6 +18,8 @@ stays for servers and devcontainers. The two are never nested (see below).
     needs you, Ghostty shows a desktop notification.
   - workspace navigation (`prefix w`): `j/k` move between workspaces instead of
     `↑/↓`; panes above / below move to `ctrl+j/k` (`h/l` and `←/→` stay on panes).
+  - `prefix a` / `prefix shift+a`: next / previous agent, in the sidebar's agents
+    order (navigate mode has no keys for the agents list; unset by default).
   - `prefix alt+g` (left `option` is `alt` in Ghostty): [lazygit](../lazygit) in
     a popup, on the focused pane's repo (`HERDR_ACTIVE_PANE_CWD`); `q` closes it.
 
@@ -100,6 +102,7 @@ works with the mouse (click, drag borders, right-click menus).
 | `prefix r` | resize mode |
 | `prefix z` / `prefix x` | zoom / close the pane |
 | `prefix shift+p` / `prefix shift+t` / `prefix shift+w` | rename pane / tab / workspace |
+| `prefix a` / `prefix shift+a` | next / previous agent (the sidebar's agents order) |
 | `prefix o` | open the last notification's target |
 | `prefix b` | show / hide the sidebar |
 | `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |

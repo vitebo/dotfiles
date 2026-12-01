@@ -109,6 +109,10 @@ name = "terminal"
 # next_workspace = ""     # optional, unset by default
 # previous_agent = ""     # optional, unset by default
 # next_agent = ""         # optional, unset by default
+# dotfiles: prefix+a / prefix+shift+a go to the next / previous agent, in the
+# sidebar's agents order (navigate mode has no keys for the agents list).
+next_agent = "prefix+a"
+previous_agent = "prefix+shift+a"
 # focus_agent = ""        # optional indexed binding, e.g. "prefix+alt+1..9"
 # remote_image_paste = "ctrl+v" # only active in herdr --remote; empty disables raw-key image paste
 # new_tab = "prefix+c"
