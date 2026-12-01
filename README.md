@@ -151,6 +151,7 @@ DOT_PM=brew bash install.sh work       # force a package manager
 | [nordpass](packages/nordpass/README.md) | NordPass, password manager |
 | [btop](packages/btop/README.md) | btop, terminal resource monitor |
 | [claude-desktop](packages/claude-desktop/README.md) | Claude Desktop, Claude's desktop app |
+| [herdr](packages/herdr/README.md) | herdr, terminal multiplexer for coding agents, where agents run on the mac |
 
 ## Local config
 

@@ -183,7 +183,7 @@ repo should behave is made (structure, conventions, tooling, workflow).
   fastfetch, bat, delta, fd, eza, fzf, zoxide, tmux, gh, jq, Docker Desktop, Slack,
   the AWS CLI, mise (Node.js 22), lazygit, lazydocker, k9s, kubectl, Helm, Chrome,
   AWS Client VPN, Chrome DevTools MCP, Grafana MCP, Grafana Kiosk, cloudflared, NordPass, chafa,
-  btop, Claude Desktop, a Catppuccin wallpaper and the Dev Containers CLI for now; oh-my-zsh with its
+  btop, Claude Desktop, herdr, a Catppuccin wallpaper and the Dev Containers CLI for now; oh-my-zsh with its
   defaults.
 - **Project tools stay in the project's devcontainer**: tools a project needs at work
   (eg the AWS CLI, runtimes managed by mise) are only in mac profiles here; inside devcontainers each project installs
@@ -316,6 +316,14 @@ repo should behave is made (structure, conventions, tooling, workflow).
     `effortLevel`, `modelSettings`) and sorts the top-level keys, so they stay in the
     linked file but never reach git. Other diffs are reviewed: commit if shared,
     otherwise revert and set locally.
+- **herdr for agents on the mac, never nested with tmux**: on the mac, project work
+  (agents included) happens in herdr (`herdr`), which shows each agent's state and
+  resumes each Claude session after a restart; tmux stays for servers and
+  devcontainers. Neither runs inside the other: herdr doesn't see agents in a
+  nested tmux, and tmux takes some of herdr's keys.
+  - herdr's Claude Code hook is the script `herdr integration install claude`
+    writes, versioned unchanged and linked like other tools' hooks; never that
+    command, which writes an absolute path into `settings.json`.
 - **Packages own their shell env**: a package may ship `config/<NN>-<name>.zsh` and link
   it with `_dot_link_zsh` to `~/.config/zsh/`; `~/.zshrc` loads them sorted (skipping
   dangling symlinks), so `NN` is the shell load order, the same on every device

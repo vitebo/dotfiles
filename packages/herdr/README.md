@@ -1,0 +1,85 @@
+# herdr
+
+Installs [herdr](https://herdr.dev/tui/) (brew), a terminal multiplexer made for
+coding agents: workspaces, tabs and panes in a background server (closing the
+terminal only detaches), a sidebar showing which agent is working, blocked or
+done, and agents resumed in their own conversation after a restart.
+
+On the mac it's where project work happens, agents included; [tmux](../tmux)
+stays for servers and devcontainers. The two are never nested (see below).
+
+- `~/.config/herdr/config.toml` -> `config/config.toml`: herdr's default config
+  (`herdr --default-config`), with these changes marked `dotfiles:`:
+  - `onboarding = false`: no first-run flow; its integrations tab would install
+    Claude Code's hook herdr's way (see below).
+  - `theme.name = "terminal"`: the terminal's ANSI palette, so herdr follows
+    Ghostty's Catppuccin Latte / Mocha, switching live with macOS.
+  - `ui.toast.delivery = "terminal"`: when an agent in another tab finishes or
+    needs you, Ghostty shows a desktop notification.
+
+  The settings panel (`prefix s`) writes its changes into this file, in place
+  and keeping the comments: review them with git like any other change.
+- Claude Code: `~/.claude/hooks/herdr-agent-state.sh` -> `config/claude-hook.sh`,
+  run on `SessionStart` by `~/.claude/settings.json` ([claude-code](../claude-code))
+  only when the file exists. It sends the session id to herdr's socket, so after
+  a restart herdr reopens each pane's Claude with `claude --resume <id>` (its
+  exact conversation). It does nothing outside herdr, and needs `python3` (macOS
+  has it with the Command Line Tools). The working / blocked / done states don't
+  need it: herdr reads them from the screen.
+  - The script is the one `herdr integration install claude` writes (v11),
+    unchanged. That command, and the integrations tab of the settings panel, aren't
+    used: they write an absolute path into `settings.json`. `herdr integration
+    status` reads the script's version, so it shows `claude: current (v11)`.
+  - When a herdr upgrade marks the integration outdated, regenerate it in a
+    throwaway dir and copy the script (compare the matcher in `$tmp/settings.json`
+    with ours):
+
+    ```sh
+    tmp="$(mktemp -d)" && CLAUDE_CONFIG_DIR="$tmp" herdr integration install claude \
+      && cp "$tmp/hooks/herdr-agent-state.sh" packages/herdr/config/claude-hook.sh
+    ```
+- Upgrades go through `brew upgrade herdr`; `herdr update` is only for herdr's
+  own installer.
+- Not versioned: sessions, logs and layout snapshots (`~/.config/herdr/sessions`,
+  `~/.local/state/herdr`). `uninstall.sh` keeps them.
+
+mac only: Claude Code runs on the host, and devcontainers keep tmux.
+
+## herdr and tmux
+
+Don't run one inside the other:
+
+- herdr inside tmux: tmux takes some of herdr's keys and mouse events, and the
+  maintainers don't support tmux-specific issues.
+- tmux inside a herdr pane: herdr only sees `tmux`, not the agents running in it.
+  Fine for a shell on a server (`ctrl+b ctrl+b` sends the prefix to the inner
+  tmux), never for agents.
+- herdr removes `TMUX` from its panes, so the [tmux](../tmux) Claude hook does
+  nothing there.
+- Claude Code's agent teams use `"teammateMode": "tmux"`: from a Claude in a herdr
+  pane, teammates open in a separate tmux session, not as herdr panes.
+
+## Cheatsheet
+
+`prefix` is `Ctrl+b`: press it, release, then press the key. Everything also
+works with the mouse (click, drag borders, right-click menus).
+
+| Keys | Action |
+| --- | --- |
+| `herdr` | attach to the default session (starts the server when needed) |
+| `prefix q` | detach (everything keeps running) |
+| `prefix shift+n` / `prefix shift+g` | new workspace / new workspace on a new git worktree |
+| `prefix w` | workspace navigation: `j/k` workspaces, `h/l` panes, `esc` to leave |
+| `prefix g` | goto: every agent and terminal; `b/w/i/d` show blocked / working / idle / done, `/` search, `enter` jumps |
+| `prefix c` / `prefix 1` … `9` / `prefix n` / `p` | new tab / go to tab / next / previous |
+| `prefix v` / `prefix minus` | split side by side / stacked |
+| `prefix h/j/k/l` / `prefix shift+h/j/k/l` | move between / swap panes |
+| `prefix r` | resize mode |
+| `prefix z` / `prefix x` | zoom / close the pane |
+| `prefix shift+p` / `prefix shift+t` / `prefix shift+w` | rename pane / tab / workspace |
+| `prefix o` | open the last notification's target |
+| `prefix b` | show / hide the sidebar |
+| `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
+| `prefix s` / `prefix ?` | settings / all bindings |
+
+Prerequisites: none; [claude-code](../claude-code) for the hook.
