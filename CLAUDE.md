@@ -324,6 +324,8 @@ repo should behave is made (structure, conventions, tooling, workflow).
   - herdr's Claude Code hook is the script `herdr integration install claude`
     writes, versioned unchanged and linked like other tools' hooks; never that
     command, which writes an absolute path into `settings.json`.
+  - Claude Code's agent teams run in-process (`teammateMode`): herdr has no agent
+    teams support, and tmux teammates would live outside herdr.
 - **Packages own their shell env**: a package may ship `config/<NN>-<name>.zsh` and link
   it with `_dot_link_zsh` to `~/.config/zsh/`; `~/.zshrc` loads them sorted (skipping
   dangling symlinks), so `NN` is the shell load order, the same on every device

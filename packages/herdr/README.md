@@ -63,8 +63,15 @@ Don't run one inside the other:
   tmux), never for agents.
 - herdr removes `TMUX` from its panes, so the [tmux](../tmux) Claude hook does
   nothing there.
-- Claude Code's agent teams use `"teammateMode": "tmux"`: from a Claude in a herdr
-  pane, teammates open in a separate tmux session, not as herdr panes.
+- Claude Code's agent teams run in-process (`"teammateMode": "in-process"`, see
+  [claude-code](../claude-code)): herdr has no agent teams support, and teammates
+  in tmux would be outside herdr.
+
+Moving a Claude session from tmux to herdr: leave it in tmux (`/exit`), then in a
+herdr pane in the same directory run `claude --resume` and pick the conversation
+(or `claude --continue` for the latest one there). Never keep the same session
+open in both. Once resumed in herdr, the hook reports it, so herdr restores it
+after a restart.
 
 ## Cheatsheet
 
@@ -87,8 +94,8 @@ works with the mouse (click, drag borders, right-click menus).
 | `prefix o` | open the last notification's target |
 | `prefix b` | show / hide the sidebar |
 | `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
+| `prefix alt+g` | lazygit in a popup |
 | `prefix s` / `prefix ?` | settings / all bindings |
 
 Prerequisites: none; [claude-code](../claude-code) for the hook,
 [lazygit](../lazygit) for the popup, [zoxide](../zoxide) and [jq](../jq) for `hz`.
-| `prefix alt+g` | lazygit in a popup |

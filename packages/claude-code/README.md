@@ -22,14 +22,12 @@ is logged in:
     Claude itself runs on the host
 - `~/.config/zsh/21-claude-code.zsh` -> `config/21-claude-code.zsh`: puts `~/.local/bin` first in PATH
 - `settings.json` [agent teams](https://code.claude.com/docs/en/agent-teams)
-  (experimental): enabled with `env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`, and
-  `"teammateMode": "tmux"` gives each teammate its own [tmux](../tmux) pane: in
-  Claude's window when it runs inside tmux, else in a separate tmux session (the
-  `View teammates` line shows how to attach). Ghostty has no split-pane support
-  of its own. Background sessions (dispatched from agent view, `claude --bg`, or
-  moved there with `←`) run under Claude Code's daemon, outside any tmux pane,
-  so their teammates always go to that separate session: start the lead as a
-  plain `claude` in the pane to get them as splits of its window.
+  (experimental): enabled with `env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`, with
+  `"teammateMode": "in-process"`: teammates run inside the lead's pane (the agent
+  panel below the prompt: `↑` / `↓` select one, `enter` opens it, `x` stops it).
+  Agents run in [herdr](../herdr), which has no agent teams support: `"tmux"`
+  would open the teammates in a separate tmux session, outside herdr, which
+  doesn't detect them either.
 - `settings.json` `"preferredNotifChannel": "ghostty"`: desktop notifications
   (task done, permission prompt) as Ghostty's, also inside tmux, where Claude Code
   can't detect Ghostty (tmux passes them through, see [tmux](../tmux)).

@@ -100,6 +100,6 @@
     "type": "command",
     "command": "f=\"$HOME/.claude/statusline.sh\"; [ ! -f \"$f\" ] || bash \"$f\""
   },
-  "teammateMode": "tmux",
+  "teammateMode": "in-process",
   "theme": "auto"
 }
