@@ -60,7 +60,9 @@ is logged in:
   `PermissionRequest` / `Notification` for permission prompts and MCP questions
   (needs you), `Stop` / `StopFailure` (done) and `SessionEnd` (cleared) run
   [tmux](../tmux)'s `~/.claude/hooks/tmux-agent-state.sh`, only when
-  it exists, so tmux shows which agents need you.
+  it exists, so tmux shows which agents need you. `SessionStart` runs
+  [herdr](../herdr)'s `~/.claude/hooks/herdr-agent-state.sh` the same way, so
+  herdr resumes each session after a restart.
 - `settings.json` `"theme": "auto"` ("Auto (match terminal)" in `/theme`): Claude
   Code has no Catppuccin theme, so it uses its own light or dark one, following
   the terminal's mode (Ghostty follows macOS).
