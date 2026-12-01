@@ -18,6 +18,11 @@ Installs the [Ghostty](https://ghostty.org) terminal (brew cask).
   - left `option` acts as `alt` (`macos-option-as-alt = left`), so terminal apps
     get alt shortcuts (eg Claude Code's `option+enter`, `option+p`); the Brazilian
     layout defaults to option typing characters, which the right `option` still does.
+  - `shift+enter` sends ESC + CR, like `option+enter`, so it's a new line in Claude
+    Code everywhere, [herdr](../herdr) included (there, a real `shift+enter` arrives
+    as a plain enter in `claude attach` panes). Side effects: in zsh it adds a line
+    to the command instead of running it; in Neovim's insert mode it acts as
+    `alt+enter` (leaves insert mode).
 
 mac only: it's a GUI app, and linux is always a devcontainer.
 

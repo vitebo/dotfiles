@@ -75,6 +75,13 @@ herdr pane in the same directory run `claude --resume` and pick the conversation
 open in both. Once resumed in herdr, the hook reports it, so herdr restores it
 after a restart.
 
+Background sessions (Claude Code's agent view, `claude --bg`) opened in a pane run
+`claude attach <id>`: herdr detects them, but their hook runs in Claude Code's
+daemon, outside the pane, so herdr gets no session to resume (after a restart,
+attach them again). They don't turn on enhanced keys either, so a real
+`shift+enter` reaches them as a plain enter: [ghostty](../ghostty) sends ESC + CR
+for it instead, a new line in Claude Code (also `option+enter` or `ctrl+j`).
+
 ## Cheatsheet
 
 `prefix` is `Ctrl+b`: press it, release, then press the key. Everything also

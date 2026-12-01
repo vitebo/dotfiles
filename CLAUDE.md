@@ -326,6 +326,8 @@ repo should behave is made (structure, conventions, tooling, workflow).
     command, which writes an absolute path into `settings.json`.
   - Claude Code's agent teams run in-process (`teammateMode`): herdr has no agent
     teams support, and tmux teammates would live outside herdr.
+  - Ghostty sends ESC + CR for `shift+enter` (Claude Code's new line): herdr
+    drops the shift for apps that didn't turn on enhanced keys, eg `claude attach`.
 - **Packages own their shell env**: a package may ship `config/<NN>-<name>.zsh` and link
   it with `_dot_link_zsh` to `~/.config/zsh/`; `~/.zshrc` loads them sorted (skipping
   dangling symlinks), so `NN` is the shell load order, the same on every device
