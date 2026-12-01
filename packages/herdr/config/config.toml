@@ -162,6 +162,15 @@ name = "terminal"
 # command = "lazygit"
 # width = "80%"
 # height = "80%"
+# dotfiles: lazygit (packages/lazygit) in a popup, on the focused pane's repo;
+# left option is alt in Ghostty (packages/ghostty).
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "exec lazygit -p \"${HERDR_ACTIVE_PANE_CWD:-.}\""
+description = "lazygit on the focused pane's repo"
+width = "90%"
+height = "90%"
 
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.

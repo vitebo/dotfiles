@@ -16,6 +16,8 @@ stays for servers and devcontainers. The two are never nested (see below).
     Ghostty's Catppuccin Latte / Mocha, switching live with macOS.
   - `ui.toast.delivery = "terminal"`: when an agent in another tab finishes or
     needs you, Ghostty shows a desktop notification.
+  - `prefix alt+g` (left `option` is `alt` in Ghostty): [lazygit](../lazygit) in
+    a popup, on the focused pane's repo (`HERDR_ACTIVE_PANE_CWD`); `q` closes it.
 
   The settings panel (`prefix s`) writes its changes into this file, in place
   and keeping the comments: review them with git like any other change.
@@ -38,6 +40,11 @@ stays for servers and devcontainers. The two are never nested (see below).
     tmp="$(mktemp -d)" && CLAUDE_CONFIG_DIR="$tmp" herdr integration install claude \
       && cp "$tmp/hooks/herdr-agent-state.sh" packages/herdr/config/claude-hook.sh
     ```
+- `~/.config/zsh/35-herdr.zsh` -> `config/35-herdr.zsh`: `hz <query>` opens (or
+  goes back to) a workspace in the directory [zoxide](../zoxide) finds, labelled
+  after it, like tmux's `tz`. Outside herdr it then attaches; when herdr isn't
+  running, it starts herdr in that directory (herdr restores its saved
+  workspaces: run `hz` again from inside if another one has the focus).
 - Upgrades go through `brew upgrade herdr`; `herdr update` is only for herdr's
   own installer.
 - Not versioned: sessions, logs and layout snapshots (`~/.config/herdr/sessions`,
@@ -82,4 +89,6 @@ works with the mouse (click, drag borders, right-click menus).
 | `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
 | `prefix s` / `prefix ?` | settings / all bindings |
 
-Prerequisites: none; [claude-code](../claude-code) for the hook.
+Prerequisites: none; [claude-code](../claude-code) for the hook,
+[lazygit](../lazygit) for the popup, [zoxide](../zoxide) and [jq](../jq) for `hz`.
+| `prefix alt+g` | lazygit in a popup |

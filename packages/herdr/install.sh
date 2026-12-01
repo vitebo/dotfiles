@@ -12,6 +12,7 @@ _dot_install_with_package_manager "${DOT_PACKAGE_DIR}"
 
 # File by file: ~/.config/herdr also holds herdr's sessions and logs.
 _dot_link "${DOT_PACKAGE_DIR}/config/config.toml" "${HOME}/.config/herdr/config.toml"
+_dot_link_zsh "${DOT_PACKAGE_DIR}/config/35-herdr.zsh"
 # Claude Code hook reporting each session to herdr, so it resumes it after a
 # restart; called by ~/.claude/settings.json (packages/claude-code) only when this
 # file exists.
