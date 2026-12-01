@@ -149,6 +149,12 @@ name = "terminal"
 # navigate_pane_down = "j"
 # navigate_pane_up = "k"
 # navigate_pane_right = "l"     # right arrow always focuses the pane to the right
+# dotfiles: j/k move between workspaces (the list navigate mode shows), like a
+# vim list; panes above / below move to ctrl+j/k, h/l and the arrows stay on panes.
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_up = "ctrl+k"
+navigate_pane_down = "ctrl+j"
 
 # Custom commands use the same binding syntax.
 # type = "shell" runs detached in the background.

@@ -16,6 +16,8 @@ stays for servers and devcontainers. The two are never nested (see below).
     Ghostty's Catppuccin Latte / Mocha, switching live with macOS.
   - `ui.toast.delivery = "terminal"`: when an agent in another tab finishes or
     needs you, Ghostty shows a desktop notification.
+  - workspace navigation (`prefix w`): `j/k` move between workspaces instead of
+    `↑/↓`; panes above / below move to `ctrl+j/k` (`h/l` and `←/→` stay on panes).
   - `prefix alt+g` (left `option` is `alt` in Ghostty): [lazygit](../lazygit) in
     a popup, on the focused pane's repo (`HERDR_ACTIVE_PANE_CWD`); `q` closes it.
 
@@ -83,7 +85,7 @@ works with the mouse (click, drag borders, right-click menus).
 | `herdr` | attach to the default session (starts the server when needed) |
 | `prefix q` | detach (everything keeps running) |
 | `prefix shift+n` / `prefix shift+g` | new workspace / new workspace on a new git worktree |
-| `prefix w` | workspace navigation: `j/k` workspaces, `h/l` panes, `esc` to leave |
+| `prefix w` | workspace navigation: `j/k` pick a workspace, `enter` goes there; `h/l` and `ctrl+j/k` panes; `esc` to leave |
 | `prefix g` | goto: every agent and terminal; `b/w/i/d` show blocked / working / idle / done, `/` search, `enter` jumps |
 | `prefix c` / `prefix 1` … `9` / `prefix n` / `p` | new tab / go to tab / next / previous |
 | `prefix v` / `prefix minus` | split side by side / stacked |
