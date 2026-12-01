@@ -37,6 +37,6 @@ macos-option-as-alt = left
 # Claude Code reads as a new line everywhere. Inside herdr (packages/herdr) a real
 # shift+enter only keeps its shift when the pane's app turned on enhanced keys,
 # which `claude attach` panes don't, so it submitted the prompt. Side effects:
-# in zsh it adds a line to the command instead of running it, and in Neovim's
-# insert mode it acts as alt+enter (leaves insert mode). (default: none)
+# in zsh it adds a line to the command instead of running it, and Neovim gets
+# alt+enter (packages/nvchad maps it back to enter in insert mode). (default: none)
 keybind = shift+enter=text:\x1b\r

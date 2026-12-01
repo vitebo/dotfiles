@@ -12,6 +12,9 @@
   devcontainers. Each flavor has its own base46 cache
   (`~/.local/share/nvim/base46/<theme>/`), compiled the first time it's used.
   NvChad's theme picker can't change it: `chadrc.lua` picks the theme from the mode.
+- `alt+enter` in insert mode is a plain enter (`lua/mappings.lua`):
+  [ghostty](../ghostty) sends `shift+enter` as `alt+enter`, which would leave
+  insert mode.
 
 Prerequisites (installed by their own packages, which run first):
 
