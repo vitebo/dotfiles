@@ -306,6 +306,9 @@ height = "90%"
 # Agent status indicators: "dots" preserves the compact color marks; "symbols" uses
 # distinct static glyphs for blocked, working, done, idle, and unknown states.
 # status_indicators = "dots"
+# dotfiles: a different glyph per agent state, easier to tell apart at a glance
+# than colored dots.
+status_indicators = "symbols"
 
 # Accent color for highlights, borders, and navigation UI.
 # Accepts: hex (#89b4fa), named colors (cyan, blue, magenta), or rgb(r,g,b)
@@ -339,9 +342,10 @@ height = "90%"
 # terminal = ask the outer terminal to show a desktop notification
 # system = ask the OS notification service directly
 # delivery = "off"
-# dotfiles: Ghostty shows them as desktop notifications (clicking one focuses
-# Ghostty), when an agent in another tab finishes or needs you.
-delivery = "terminal"
+# dotfiles: herdr's own toasts, inside herdr, when an agent in another tab
+# finishes or needs you; desktop notifications already come from Claude Code
+# itself, through Ghostty (packages/claude-code).
+delivery = "herdr"
 # delay_seconds = 1
 
 [ui.toast.herdr]

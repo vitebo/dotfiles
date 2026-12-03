@@ -14,8 +14,11 @@ stays for servers and devcontainers. The two are never nested (see below).
     Claude Code's hook herdr's way (see below).
   - `theme.name = "terminal"`: the terminal's ANSI palette, so herdr follows
     Ghostty's Catppuccin Latte / Mocha, switching live with macOS.
-  - `ui.toast.delivery = "terminal"`: when an agent in another tab finishes or
-    needs you, Ghostty shows a desktop notification.
+  - `ui.toast.delivery = "herdr"`: when an agent in another tab finishes or
+    needs you, herdr shows its own toast; desktop notifications already come from
+    [Claude Code](../claude-code) itself, through Ghostty.
+  - `ui.status_indicators = "symbols"`: a different glyph per agent state
+    (blocked, working, done, idle) instead of colored dots.
   - workspace navigation (`prefix w`): `j/k` move between workspaces instead of
     `↑/↓`; panes above / below move to `ctrl+j/k` (`h/l` and `←/→` stay on panes).
   - `prefix a` / `prefix shift+a`: next / previous agent, in the sidebar's agents
