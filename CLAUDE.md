@@ -313,8 +313,9 @@ repo should behave is made (structure, conventions, tooling, workflow).
   - Claude Code rewrites `settings.json` (`/config`, `/model`, `/effort`). A git clean
     filter (`.gitattributes` + `packages/claude-code/git-clean-settings.sh`, set up in
     `.git/config` by its `install.sh`) strips the per-machine keys (`model`,
-    `effortLevel`, `modelSettings`) and sorts the top-level keys, so they stay in the
-    linked file but never reach git. Other diffs are reviewed: commit if shared,
+    `effortLevel`, `modelSettings`, `autoMode`: auto mode's rules describe the work
+    environment) and sorts the top-level keys, so they stay in the linked file but
+    never reach git. Other diffs are reviewed: commit if shared,
     otherwise revert and set locally.
 - **herdr for agents on the mac, never nested with tmux**: on the mac, project work
   (agents included) happens in herdr (`herdr`), which shows each agent's state and

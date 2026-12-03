@@ -69,12 +69,13 @@ Claude Code writes `settings.json` itself (`/config`, `/model`, `/effort`...), a
 there's no user-level local file for per-machine values. A git clean filter
 (`git-clean-settings.sh`, wired in the root `.gitattributes`, set up in the repo's
 `.git/config` by `install.sh`) drops the per-machine keys (`model`,
-`effortLevel`, `modelSettings`) and sorts the top-level keys on `git add`: those
-stay in the linked file on this machine and never show up as a diff. Other
-changes still show up: commit them if they apply to every machine, otherwise
-revert them and set them locally (below). A checkout that changes `settings.json`
-(eg a pull) rewrites the file without the per-machine keys, so they're picked
-again with `/model` / `/effort`.
+`effortLevel`, `modelSettings`, and `autoMode`: auto mode's allow / deny rules and
+environment, which describe the work setup) and sorts the top-level keys on
+`git add`: those stay in the linked file on this machine and never show up as a
+diff. Other changes still show up: commit them if they apply to every machine,
+otherwise revert them and set them locally (below). A checkout that changes
+`settings.json` (eg a pull) rewrites the file without the per-machine keys, so
+they're set again (`/model`, `/effort`, auto mode's rules).
 
 ## Per-machine config (out of the repo)
 
