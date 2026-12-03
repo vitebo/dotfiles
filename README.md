@@ -140,7 +140,7 @@ DOT_PM=brew bash install.sh work       # force a package manager
 | [kubectl](packages/kubectl/README.md) | kubectl; local cluster from Docker Desktop's Kubernetes |
 | [helm](packages/helm/README.md) | Helm, Kubernetes package manager |
 | [google-chrome](packages/google-chrome/README.md) | Google Chrome web browser, the default browser |
-| [wallpaper](packages/wallpaper/README.md) | Catppuccin Mocha wallpaper |
+| [wallpaper](packages/wallpaper/README.md) | Catppuccin wallpaper: the Apple logo on a mauve-to-pink gradient |
 | [devcontainer](packages/devcontainer/README.md) | Dev Containers CLI (`devcontainer`), to run projects' devcontainers |
 | [aws-vpn-client](packages/aws-vpn-client/README.md) | AWS Client VPN, VPN client for AWS networks |
 | [chrome-devtools-mcp](packages/chrome-devtools-mcp/README.md) | Chrome DevTools MCP, lets Claude Code drive Chrome and take screenshots |
