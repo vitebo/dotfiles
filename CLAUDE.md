@@ -218,7 +218,8 @@ repo should behave is made (structure, conventions, tooling, workflow).
   - The wallpaper (`wallpaper`) is one Catppuccin image in both modes (a dynamic
     HEIC built by hand wasn't recognized by macOS, so it was dropped for
     simplicity); it's set by hand once, like other system preferences. It's the
-    Apple logo in Mocha base on a mauve-to-pink gradient.
+    Apple logo in Mocha base on a mauve-to-pink gradient, from the MIT-licensed
+    `zhichaoh/catppuccin-wallpapers`, credited with its license in the package README.
   - Colors we set by hand come from the official Catppuccin palettes and live in one
     place per tool (eg tmux's `@dot_*` options, SketchyBar's `colors.sh`).
 - **Frameworks: external code, versioned config**: for a framework (NvChad,
