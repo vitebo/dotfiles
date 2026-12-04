@@ -152,7 +152,7 @@ DOT_PM=brew bash install.sh work       # force a package manager
 | [btop](packages/btop/README.md) | btop, terminal resource monitor |
 | [claude-desktop](packages/claude-desktop/README.md) | Claude Desktop, Claude's desktop app |
 | [herdr](packages/herdr/README.md) | herdr, terminal multiplexer for coding agents, where agents run on the mac |
-| [mermaid-cli](packages/mermaid-cli/README.md) | Mermaid CLI (`mmdc`), renders Mermaid diagrams to SVG / PNG / PDF locally |
+| [mermaid-cli](packages/mermaid-cli/README.md) | Mermaid CLI (`mmdc`), renders Mermaid diagrams locally, with a Claude Code skill for small checked diagrams |
 
 ## Theme
 

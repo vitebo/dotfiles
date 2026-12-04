@@ -8,6 +8,7 @@ source "${DOT_ROOT}/core/lib.sh"
 
 _dot_title "mermaid-cli (uninstall)"
 
+_dot_unlink "${DOT_PACKAGE_DIR}/config/skill" "${HOME}/.claude/skills/mermaid"
 if command -v mise >/dev/null; then
     mise uninstall --all npm:@mermaid-js/mermaid-cli
 fi

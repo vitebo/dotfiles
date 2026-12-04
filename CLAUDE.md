@@ -308,6 +308,12 @@ repo should behave is made (structure, conventions, tooling, workflow).
     `~/.claude/hooks/`; `settings.json` calls it through `$HOME` and only when the
     file exists (`[ ! -f "$f" ] || bash "$f"`), never with the absolute path the
     tool's installer writes.
+  - Skills tied to a tool: the tool's package versions the skill folder
+    (`config/skill`) and links it whole to `~/.claude/skills/<name>` (Claude Code
+    reads a skill from a linked folder); `~/.claude/skills` stays a real folder, so
+    a machine can add its own skills. Eg `mermaid-cli`'s `mermaid` skill, which
+    checks every diagram with `mmdc`. Every syntax rule and example in a skill is
+    checked with the tool before it's committed.
   - Browser automation: the chrome-devtools MCP (`chrome-devtools-mcp`,
     `--isolated`: a temporary Chrome profile per session, so agents run it in
     parallel) by default; the Claude in Chrome extension (installed by hand,

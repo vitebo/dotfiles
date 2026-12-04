@@ -23,4 +23,10 @@ mmdc_dir="$(mise where npm:@mermaid-js/mermaid-cli)/node_modules/@mermaid-js/mer
 puppeteer_cli="$(cd "${mmdc_dir}" && mise exec -- node -p 'require.resolve("puppeteer/lib/cjs/puppeteer/node/cli.js")')"
 mise exec -- node "${puppeteer_cli}" browsers install chrome-headless-shell
 
+# Claude Code skill `mermaid` (config/skill): picks the diagram type with you, keeps
+# diagrams small and checks each one with mmdc. The whole folder is linked (Claude
+# Code reads a skill from a linked folder); ~/.claude/skills stays a real folder,
+# so a machine can add its own skills next to it.
+_dot_link "${DOT_PACKAGE_DIR}/config/skill" "${HOME}/.claude/skills/mermaid"
+
 _dot_ok "mermaid-cli installed"
