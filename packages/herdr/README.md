@@ -17,6 +17,8 @@ stays for servers and devcontainers. The two are never nested (see below).
   - `ui.toast.delivery = "herdr"`: when an agent in another tab finishes or
     needs you, herdr shows its own toast; desktop notifications already come from
     [Claude Code](../claude-code) itself, through Ghostty.
+  - `ui.sound.enabled = false`: no sounds when agents change state; the toasts
+    already show it.
   - `ui.status_indicators = "symbols"`: a different glyph per agent state
     (blocked, working, done, idle) instead of colored dots.
   - workspace navigation (`prefix w`): `j/k` move between workspaces instead of
