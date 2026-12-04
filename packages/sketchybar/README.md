@@ -28,7 +28,10 @@ replacing the macOS menu bar (formula from the author's tap).
   - Catppuccin colors (`colors.sh`), Latte in light mode and Mocha in dark mode, read
     from the macOS appearance. An invisible item reloads the bar when macOS switches
     (`AppleInterfaceThemeChangedNotification`) and re-runs JankyBorders' `bordersrc`
-    ([jankyborders](../jankyborders)) when it's running.
+    ([jankyborders](../jankyborders)) when it's running. It reloads only when the
+    bar still has the other mode's color: macOS can post the notification more than
+    once, and overlapping reloads leave some items with SketchyBar's default font
+    (eg the Apple logo disappears).
   - Light / Dark / System button (right side): the icon shows the macOS appearance
     (sun, moon, or half for System, macOS' Auto); a click opens a popup to pick
     another, and every tool follows. It calls SkyLight's private appearance
