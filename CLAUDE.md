@@ -183,8 +183,8 @@ repo should behave is made (structure, conventions, tooling, workflow).
   fastfetch, bat, delta, fd, eza, fzf, zoxide, tmux, gh, jq, Docker Desktop, Slack,
   the AWS CLI, mise (Node.js 22), lazygit, lazydocker, k9s, kubectl, Helm, Chrome,
   AWS Client VPN, Chrome DevTools MCP, Grafana MCP, Grafana Kiosk, cloudflared, NordPass, chafa,
-  btop, Claude Desktop, herdr, a Catppuccin wallpaper and the Dev Containers CLI for now; oh-my-zsh with its
-  defaults.
+  btop, Claude Desktop, herdr, a Catppuccin wallpaper, the Dev Containers CLI and the Mermaid CLI for now;
+  oh-my-zsh with its defaults.
 - **Project tools stay in the project's devcontainer**: tools a project needs at work
   (eg the AWS CLI, runtimes managed by mise) are only in mac profiles here; inside devcontainers each project installs
   them from its own `devcontainer.json`, with its own credentials.
@@ -195,6 +195,11 @@ repo should behave is made (structure, conventions, tooling, workflow).
     never `npm install -g` (lost on Node.js upgrades): their package links its own
     `~/.config/mise/conf.d/<name>.toml` and runs `mise install`, without editing
     mise's package.
+  - mise's npm trust policy (provenance) is never bypassed (no `trust_policy_excludes`,
+    no `npm.shell_out`): when a release fails it, the package pins the last one that
+    passes and says why in its config. Install scripts run only for the packages
+    listed in the tool's `allow_builds` (eg puppeteer's browser download in
+    `mermaid-cli`).
 - **Docker**: Docker Desktop on every mac (`docker`), the same runtime on
   each, not inside devcontainers.
 - **Kubernetes**: the local cluster is Docker Desktop's built-in one (enabled in its
@@ -325,6 +330,9 @@ repo should behave is made (structure, conventions, tooling, workflow).
     MCP servers that need an account or an instance (eg `grafana-mcp`: one
     server per Grafana instance, each with its URL and token) only install the
     binary; each machine registers its servers by hand, as the package README shows.
+    Remote MCP servers that send our code or data to a third party (eg Mermaid's, at
+    mermaid.ai) aren't registered; a local tool covers it instead (`mermaid-cli`),
+    and its README shows how to add the remote one by hand on a personal machine.
   - Work-only: managed settings from the org, plain files in `~/.claude/rules/`,
     env vars in `~/.zshrc.local`.
   - Claude Code rewrites `settings.json` (`/config`, `/model`, `/effort`). A git clean

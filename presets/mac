@@ -15,6 +15,7 @@ package lazydocker
 package google-chrome
 package wallpaper
 package devcontainer
+package mermaid-cli
 package claude-desktop
 package chrome-devtools-mcp
 package cloudflared

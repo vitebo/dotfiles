@@ -1,0 +1,13 @@
+# ~/.config/mise/conf.d/mermaid-cli.toml -> packages/mermaid-cli/config/mise.toml
+#
+# The Mermaid CLI (`mmdc`) as a mise tool (mise loads ~/.config/mise/conf.d/*.toml):
+# installed with mise's Node.js, and kept across Node.js upgrades, unlike
+# `npm install -g`.
+# - 11.15.0: the last release whose puppeteer range stops at 24. Puppeteer 25 pulls
+#   chromium-bidi releases published without provenance, which mise's trust policy
+#   refuses (an earlier release had it); move on once they have it again.
+# - allow_builds: mise runs no install scripts unless a package is allowed;
+#   puppeteer's downloads the headless Chrome mmdc renders with.
+
+[tools]
+"npm:@mermaid-js/mermaid-cli" = { version = "11.15.0", allow_builds = ["puppeteer"] }
