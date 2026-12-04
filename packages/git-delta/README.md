@@ -9,7 +9,9 @@ command): a syntax-highlighting pager for `git diff`, `git show`, `git log -p`,
   conflicts). Light / dark mode detected from the terminal (lazygit passes it
   with `--light` / `--dark`) and syntax colors from the terminal's 16 ANSI colors
   (`syntax-theme = ansi`): syntax colors follow Ghostty's Catppuccin flavor; the
-  added / removed line backgrounds are delta's own light / dark defaults.
+  added / removed line backgrounds are delta's own light / dark defaults. Not the
+  official [port](https://github.com/catppuccin/delta): it's one static feature
+  per flavor, and the ANSI colors switch live (root `CLAUDE.md`, "Themes").
 - The git config ([git](../git)) includes that file; git ignores
   the include when it's missing, so git only uses delta where it's installed.
 

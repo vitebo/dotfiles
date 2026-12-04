@@ -215,6 +215,11 @@ repo should behave is made (structure, conventions, tooling, workflow).
     with the mode.
   - Exception: NvChad keeps base46's Catppuccin themes, not the catppuccin/nvim
     port: base46 is NvChad's theme engine and paints its own UI.
+  - Exception: fzf, eza, delta and btop keep the terminal's 16 ANSI colors, not
+    their ports: the ports are static (a Latte file, a Mocha file) and these tools
+    don't detect light / dark, so they would query the terminal on every run (`ls`,
+    Ctrl-R, `git diff`); the ANSI colors already come from Ghostty's official port,
+    switch live, and work with the older apt versions in devcontainers.
   - Ghostty follows macOS natively (`theme = light:…,dark:…`) and is the source of
     truth for everything running in a terminal, on the host and in devcontainers
     (their TUIs render in the same Ghostty, so nothing in a container reads macOS).

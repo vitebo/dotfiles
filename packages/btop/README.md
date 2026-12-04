@@ -11,4 +11,6 @@ Installs [btop](https://github.com/aristocratos/btop), a terminal resource monit
   container.
 
 Colors: btop's built-in `TTY` theme, made of the terminal's ANSI colors, so it follows
-Ghostty's Catppuccin Latte / Mocha.
+Ghostty's Catppuccin Latte / Mocha. Not the official
+[port](https://github.com/catppuccin/btop): it's one static theme per flavor, and
+the ANSI colors switch live (root `CLAUDE.md`, "Themes").

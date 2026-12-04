@@ -28,5 +28,7 @@ tool is installed):
 
 Colors: the terminal's 16 ANSI colors (`--color=16` in `FZF_DEFAULT_OPTS`), so fzf
 follows Ghostty's Catppuccin Latte / Mocha; bat previews use bat's `ansi` theme for
-the same reason (inside fzf, bat can't ask the terminal for its background). Key
+the same reason (inside fzf, bat can't ask the terminal for its background). Not
+the official [port](https://github.com/catppuccin/fzf): it's static colors per
+flavor, and the ANSI colors switch live (root `CLAUDE.md`, "Themes"). Key
 bindings come from the oh-my-zsh plugin instead of `fzf --zsh`.

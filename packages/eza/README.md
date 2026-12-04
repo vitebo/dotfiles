@@ -16,3 +16,5 @@ and uses it for the listing aliases (one level as a tree):
 - Icons need a Nerd Font in the terminal ([nerd-font](../nerd-font)).
 - Colors and icons are `auto` (plain text when piped), no theme: eza's colors
   are the terminal's ANSI ones, so they follow Ghostty's Catppuccin flavor.
+  Not the official [port](https://github.com/catppuccin/eza): it's one static
+  file per flavor, and the ANSI colors switch live (root `CLAUDE.md`, "Themes").
