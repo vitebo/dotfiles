@@ -11,8 +11,16 @@ _dot_require mise
 
 _dot_link "${DOT_PACKAGE_DIR}/config/mise.toml" "${HOME}/.config/mise/conf.d/mermaid-cli.toml"
 
-# Installs the CLI declared above; already installed versions are skipped. Its
-# puppeteer downloads the browser into ~/.cache/puppeteer.
+# Installs the CLI declared above; already installed versions are skipped.
 mise install --yes
+
+# The headless Chrome mmdc renders with, into ~/.cache/puppeteer, with the CLI of
+# the puppeteer mmdc uses (so the build it pins); skipped when it's there. Not
+# puppeteer's install script: mise reuses a package's build from its cache on a
+# reinstall without running the script again, so the browser wouldn't come back
+# after an uninstall.
+mmdc_dir="$(mise where npm:@mermaid-js/mermaid-cli)/node_modules/@mermaid-js/mermaid-cli"
+puppeteer_cli="$(cd "${mmdc_dir}" && mise exec -- node -p 'require.resolve("puppeteer/lib/cjs/puppeteer/node/cli.js")')"
+mise exec -- node "${puppeteer_cli}" browsers install chrome-headless-shell
 
 _dot_ok "mermaid-cli installed"

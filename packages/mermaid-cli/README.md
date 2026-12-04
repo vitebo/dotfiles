@@ -17,10 +17,14 @@ mmdc -i notes.md -o notes.out.md       # renders each ```mermaid block of a Mark
   chromium-bidi releases published without provenance, which mise's npm trust
   policy refuses. Move to a newer release once `mise install` accepts it; the
   policy is never bypassed for one package.
-- `allow_builds = ["puppeteer"]`: mise runs no npm install scripts unless the
-  package is allowed. Puppeteer's downloads the headless Chrome that `mmdc` renders
-  with, about 530 MB, into `~/.cache/puppeteer`; `uninstall.sh` removes it (nothing
-  else on the mac uses it).
+- The headless Chrome `mmdc` renders with (`chrome-headless-shell`, about 190 MB)
+  goes to `~/.cache/puppeteer`, downloaded by `install.sh` with puppeteer's own CLI
+  (`puppeteer browsers install`), at the build that puppeteer release pins.
+  Puppeteer's install script would do it, but mise runs it only once: on a
+  reinstall it reuses the package's build from its cache, and the browser, outside
+  the package, wouldn't come back after an uninstall. So no `allow_builds`: no npm
+  install script runs. `uninstall.sh` removes the browser (nothing else on the mac
+  uses it).
 - Needs mise 2026.12 or newer: older releases can't reach Sigstore to verify the
   packages' provenance, so the install fails.
 - Diagrams keep Mermaid's own themes: Catppuccin has no Mermaid port, and the

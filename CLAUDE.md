@@ -197,9 +197,11 @@ repo should behave is made (structure, conventions, tooling, workflow).
     mise's package.
   - mise's npm trust policy (provenance) is never bypassed (no `trust_policy_excludes`,
     no `npm.shell_out`): when a release fails it, the package pins the last one that
-    passes and says why in its config. Install scripts run only for the packages
-    listed in the tool's `allow_builds` (eg puppeteer's browser download in
-    `mermaid-cli`).
+    passes and says why in its config. npm install scripts don't run (mise runs
+    them only for packages in a tool's `allow_builds`, and only on the first
+    install: later ones reuse the build from its cache); what one would set up
+    outside its package, `install.sh` does itself (eg `mermaid-cli` downloads
+    puppeteer's browser with puppeteer's CLI).
 - **Docker**: Docker Desktop on every mac (`docker`), the same runtime on
   each, not inside devcontainers.
 - **Kubernetes**: the local cluster is Docker Desktop's built-in one (enabled in its
