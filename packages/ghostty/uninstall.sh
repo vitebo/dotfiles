@@ -8,6 +8,10 @@ source "${DOT_ROOT}/core/lib.sh"
 
 _dot_title "ghostty (uninstall)"
 
+for flavor in mocha latte; do
+    _dot_unlink "${DOT_PACKAGE_DIR}/config/themes/catppuccin-${flavor}.conf" \
+        "${HOME}/.config/ghostty/themes/catppuccin-${flavor}.conf"
+done
 _dot_unlink "${DOT_PACKAGE_DIR}/config/config.ghostty" "${HOME}/.config/ghostty/config.ghostty"
 
 _dot_select_package_manager || true

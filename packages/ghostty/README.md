@@ -7,6 +7,11 @@ Installs the [Ghostty](https://ghostty.org) terminal (brew cask).
   - Catppuccin theme, Latte in light mode and Mocha in dark mode, switching live
     with the macOS appearance. Terminal tools (on the mac and in devcontainers)
     are configured to follow Ghostty's colors and light / dark mode.
+- `~/.config/ghostty/themes/catppuccin-{latte,mocha}.conf` -> `config/themes/`: the
+  official [Catppuccin port](https://github.com/catppuccin/ghostty), vendored as is
+  (MIT, `config/themes/LICENSE`). Ghostty's built-in "Catppuccin Latte" / "Mocha"
+  themes aren't the port: their ANSI colors differ (Latte even swaps black and
+  white), and every tool using the terminal's colors sees them.
   - `cmd+t` opens a new window instead of a native tab: native tabs are separate
     windows for AeroSpace, which would tile each one. Use AeroSpace's accordion
     layout (`alt-,`) for tabs, or Ghostty splits (`cmd+d` / `cmd+shift+d`).
