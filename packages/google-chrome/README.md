@@ -14,6 +14,17 @@ System Settings → Desktop & Dock → Default web browser → Google Chrome
 Accounts, profiles and settings are synced by Chrome itself (Google account),
 nothing versioned.
 
+## Theme (by hand, once per machine)
+
+Catppuccin's [official Chrome port](https://github.com/catppuccin/chrome) (MIT),
+from the Chrome Web Store:
+
+- [Catppuccin Latte](https://chrome.google.com/webstore/detail/catppuccin-chrome-theme-l/jhjnalhegpceacdhbplhnakmkdliaddd)
+- [Catppuccin Mocha](https://chrome.google.com/webstore/detail/catppuccin-chrome-theme-m/bkkmolkhemgaeaeggcmfbghljjjoofoh)
+
+A Chrome theme doesn't follow the light / dark mode, so install the flavor of the
+mode you use most. Chrome syncs it with your Google account, nothing versioned.
+
 ## Claude in Chrome (by hand, once per machine)
 
 The [Claude in Chrome](https://code.claude.com/docs/en/chrome.md) extension lets
