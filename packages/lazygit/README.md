@@ -2,7 +2,7 @@
 
 Installs [lazygit](https://github.com/jesseduffield/lazygit), a terminal UI for git.
 
-- `~/.config/lazygit/config.yml` -> `config/config.yml`: only our changes (none yet);
+- `~/.config/lazygit/config.yml` -> `config/config.yml`: only our changes;
   lazygit's defaults apply for the rest (`lazygit --config` prints them).
 - `~/.config/zsh/41-lazygit.zsh` -> `config/41-lazygit.zsh`: `lg` alias.
 - mac only: git runs on the host (the project folder is shared with devcontainers).
@@ -14,8 +14,12 @@ Installs [lazygit](https://github.com/jesseduffield/lazygit), a terminal UI for 
   installed.
 - [neovim](../neovim): files open in `$EDITOR` (nvim), no config needed.
 
-Colors: lazygit's default theme, made of the terminal's ANSI colors, so it follows
-Ghostty's Catppuccin Latte / Mocha.
+Colors: the official [Catppuccin port](https://github.com/catppuccin/lazygit) (mauve
+accent), Latte under `gui.lightTheme` and Mocha under `gui.darkTheme` in
+`config.yml`, with the port's values unchanged (MIT). lazygit picks one by asking
+the terminal for its background (`colorScheme: auto`, the default; dark when the
+terminal doesn't answer); it also asks for the terminal's light / dark change
+reports (mode 2031). Needs lazygit 0.66 or later.
 
 Prerequisites:
 

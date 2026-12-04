@@ -3,3 +3,67 @@
 # lazygit config: only our changes, lazygit's defaults apply for everything else
 # (see them with `lazygit --config`).
 # Reference: https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md
+
+gui:
+  # dotfiles: Catppuccin, from the official port (https://github.com/catppuccin/lazygit,
+  # themes/latte/mauve.yml and themes/mocha/mauve.yml @ 1a4b26c, MIT License,
+  # Copyright (c) 2021 Catppuccin), values unchanged. The port's files set
+  # `theme`; here they go under lightTheme / darkTheme, which lazygit picks by
+  # asking the terminal for its background when it starts (`colorScheme: auto`,
+  # the default; dark when the terminal doesn't answer).
+  lightTheme:
+    activeBorderColor:
+      - '#8839ef'
+      - bold
+    inactiveBorderColor:
+      - '#6c6f85'
+    searchingActiveBorderColor:
+      - '#df8e1d'
+    optionsTextColor:
+      - '#1e66f5'
+    selectedLineBgColor:
+      - '#ccd0da'
+    inactiveViewSelectedLineBgColor:
+      - '#9ca0b0'
+    cherryPickedCommitFgColor:
+      - '#8839ef'
+    cherryPickedCommitBgColor:
+      - '#bcc0cc'
+    markedBaseCommitFgColor:
+      - '#1e66f5'
+    markedBaseCommitBgColor:
+      - '#df8e1d'
+    unstagedChangesColor:
+      - '#d20f39'
+    defaultFgColor:
+      - '#4c4f69'
+    authorColors:
+      '*': '#7287fd'
+  darkTheme:
+    activeBorderColor:
+      - '#cba6f7'
+      - bold
+    inactiveBorderColor:
+      - '#a6adc8'
+    searchingActiveBorderColor:
+      - '#f9e2af'
+    optionsTextColor:
+      - '#89b4fa'
+    selectedLineBgColor:
+      - '#313244'
+    inactiveViewSelectedLineBgColor:
+      - '#6c7086'
+    cherryPickedCommitFgColor:
+      - '#cba6f7'
+    cherryPickedCommitBgColor:
+      - '#45475a'
+    markedBaseCommitFgColor:
+      - '#89b4fa'
+    markedBaseCommitBgColor:
+      - '#f9e2af'
+    unstagedChangesColor:
+      - '#f38ba8'
+    defaultFgColor:
+      - '#cdd6f4'
+    authorColors:
+      '*': '#b4befe'
