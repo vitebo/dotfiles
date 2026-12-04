@@ -200,28 +200,37 @@ repo should behave is made (structure, conventions, tooling, workflow).
 - **Kubernetes**: the local cluster is Docker Desktop's built-in one (enabled in its
   settings), no kind / minikube. kubectl is its own brew package (`kubectl`),
   not the one Docker Desktop ships; kubeconfig and Helm repos stay per machine.
-- **Themes: Catppuccin, following the macOS appearance**: Latte in light mode,
-  Mocha in dark mode, switching live when macOS switches. Tools without a
-  Catppuccin option (eg Claude Code) use their own light / dark theme, switched
-  with the mode.
+- **Themes: Catppuccin, following the macOS appearance**: [Catppuccin](https://catppuccin.com)
+  everywhere, Latte in light mode and Mocha in dark mode (never Frappé or
+  Macchiato), switching live when macOS switches. catppuccin.com is the reference:
+  - Ports first: a tool with an official port ([catppuccin.com/ports](https://catppuccin.com/ports))
+    uses it, unchanged: vendored in the package's `config/` (eg k9s's skins),
+    loaded by the tool's plugin manager (eg tmux's TPM), or the tool's built-in
+    copy when it bundles the official port. Apps themed by hand (eg Slack, Chrome)
+    document the port's steps in their README.
+  - Tools without a port use the terminal's 16 ANSI colors when they can (they
+    change with Ghostty's palette), else colors set by hand from the official
+    palette ([catppuccin.com/palette](https://catppuccin.com/palette)). Tools without
+    any color option (eg Claude Code) use their own light / dark theme, switched
+    with the mode.
+  - Exception: NvChad keeps base46's Catppuccin themes, not the catppuccin/nvim
+    port: base46 is NvChad's theme engine and paints its own UI.
   - Ghostty follows macOS natively (`theme = light:…,dark:…`) and is the source of
     truth for everything running in a terminal, on the host and in devcontainers
     (their TUIs render in the same Ghostty, so nothing in a container reads macOS).
-  - Terminal tools get the mode from the terminal, never from macOS: use the 16
-    ANSI colors when the tool allows it (they change with Ghostty's palette), else
-    the tool's light / dark detection, else a light and a dark palette switched on
-    the terminal's report (eg tmux's `light-theme-*` / `dark-theme-*` colours).
-    Detection is either a query of the background color (OSC 11, read once at
-    start) or a notification on each change (mode 2031, live); multiplexers (tmux)
-    must pass both through to the apps inside them.
+  - Terminal tools get the mode from the terminal, never from macOS: the tool's or
+    port's own light / dark detection, else the port's Latte or Mocha picked from
+    the terminal's report when the tool starts (eg k9s). Detection is either a
+    query of the background color (OSC 11 or DSR 996, read once at start) or a
+    notification on each change (mode 2031, live); multiplexers (tmux) must pass
+    both through to the apps inside them.
   - Only host GUI tools (SketchyBar, JankyBorders) listen to macOS directly.
   - The wallpaper (`wallpaper`) is one Catppuccin image in both modes (a dynamic
     HEIC built by hand wasn't recognized by macOS, so it was dropped for
     simplicity); it's set by hand once, like other system preferences. It's the
     Apple logo in Mocha base on a mauve-to-pink gradient, from the MIT-licensed
     `zhichaoh/catppuccin-wallpapers`, credited with its license in the package README.
-  - Colors we set by hand come from the official Catppuccin palettes and live in one
-    place per tool (eg tmux's `@dot_*` options, SketchyBar's `colors.sh`).
+  - Colors we set by hand live in one place per tool (eg SketchyBar's `colors.sh`).
 - **Frameworks: external code, versioned config**: for a framework (NvChad,
   oh-my-zsh), the framework itself is installed outside the repo (plugin manager,
   `~/.local/share/<name>`) and only our config of it is versioned, so personal

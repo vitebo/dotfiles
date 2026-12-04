@@ -153,6 +153,14 @@ DOT_PM=brew bash install.sh work       # force a package manager
 | [claude-desktop](packages/claude-desktop/README.md) | Claude Desktop, Claude's desktop app |
 | [herdr](packages/herdr/README.md) | herdr, terminal multiplexer for coding agents, where agents run on the mac |
 
+## Theme
+
+[Catppuccin](https://catppuccin.com) everywhere: Latte when macOS is in light mode,
+Mocha in dark mode, switching live. Each tool uses its official
+[port](https://catppuccin.com/ports) when there is one; the others use the
+terminal's colors or the official [palette](https://catppuccin.com/palette). Each
+package's README says how its tool is themed.
+
 ## Local config
 
 Machine specific tweaks live out of the repo, in `~/.zshrc.local`.
