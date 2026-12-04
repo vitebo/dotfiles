@@ -237,8 +237,10 @@ repo should behave is made (structure, conventions, tooling, workflow).
   changes are tracked without vendoring the framework.
   - tmux plugins go through TPM, the same way: `tmux`'s `install.sh` clones
     each `@plugin` listed in `tmux.conf` into `~/.local/share/tmux/plugins` (not
-    TPM's `install_plugins`, which needs a running tmux server with this config).
-    Today: tmux-resurrect + tmux-continuum, so sessions survive a reboot.
+    TPM's `install_plugins`, which needs a running tmux server with this config),
+    at the plugin's tag when it has one (`@plugin "<owner>/<repo>#<tag>"`).
+    Today: tmux-resurrect + tmux-continuum, so sessions survive a reboot, and the
+    Catppuccin theme (catppuccin/tmux, at a release tag, as its README shows).
 - **Shell: zsh + oh-my-zsh** (rather than setting up zsh by hand with
   setopt/compinit, or starship):
   - `zsh` is only the shell and its loader (`~/.zshrc`, `chsh`).

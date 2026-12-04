@@ -8,27 +8,35 @@ that survive closing the terminal, with windows (tabs) and panes (splits).
   splits in the current directory, `prefix h/j/k/l` for panes, `prefix H/J/K/L`
   to resize them, vim copy mode, clipboard through the terminal, `prefix r` to
   reload, 10ms escape time).
-  No theme; plugins below.
+- Theme: [Catppuccin's official tmux theme](https://github.com/catppuccin/tmux)
+  (a plugin, below), Latte or Mocha following the light / dark mode the terminal
+  reports (Ghostty follows macOS), switched live (tmux 3.6+): tmux's `client-light-theme` /
+  `client-dark-theme` hooks load it again with the other flavor. A terminal that
+  doesn't report its background gets Mocha.
+  - `~/.config/tmux/catppuccin.conf` -> `config/catppuccin.conf`: loads the theme
+    with our changes to its options: rounded windows, icons for window flags, the
+    window name instead of the pane title, the pane labels below. It's loaded in
+    the two steps its `catppuccin.tmux` runs, with our options in between, after a
+    reset: the theme keeps the colors it loaded first, and the reset also clears
+    some of our options.
+  - tmux's other screens (menus, `prefix s`, `prefix q`'s numbers, copy mode) use
+    tmux's theme colours (`light-theme-*` / `dark-theme-*`), set to the official
+    palette in `status-line.conf` and switched by tmux itself; copy mode's search
+    matches use the grey ones, readable in both.
 - `~/.config/tmux/status-line.conf` -> `config/status-line.conf`: status line at the
-  top: current session, windows and the current kubectl context (cluster name
-  only, refreshed every 15s, hidden without kubectl or a context; see
-  [kubectl](../kubectl)), with rounded edges (`prefix s` lists all
-  the sessions).
-  Catppuccin colors, Latte or Mocha following the light / dark mode the terminal
-  reports (Ghostty follows macOS), switched live: the `@dot_*` options at the top
-  of the file pick each role's color from `client_theme`, and tmux's theme colours
-  (`light-theme-*` / `dark-theme-*`) hold the Catppuccin ones; tmux's messages,
-  menus and copy mode use the grey ones, readable in both. A terminal that doesn't
-  report its background gets Mocha.
-- Pane borders, in the same file and palette: a thin surface1 line between panes,
-  mauve around the current one (the whole border: no half-coloured indicator),
-  and a rounded label above each pane (`index name`, mauve for the current one).
-  The name is set with `prefix T` (a pane option, `@dot_pane_name`; not restored
-  by tmux-resurrect), else it's the running command, Claude Code shown as
-  `claude` rather than its version. `prefix T` replaces the default pane title
-  prompt: apps overwrite the title (Claude Code keeps its session title there). Labels only show in windows with splits:
-  `~/.config/tmux/pane-labels.sh` -> `config/pane-labels.sh`, run by tmux's hooks
-  when panes come and go, turns `pane-border-status` on and off per window.
+  top, with the theme's modules: the current session (`prefix s` lists them all)
+  and windows on the left; on the right, the current kubectl context (the theme's
+  kube module with the cluster name only, refreshed every 15s, hidden without
+  kubectl or a context; see [kubectl](../kubectl)).
+- Pane borders, in the theme's colors (no half-coloured indicator), with the
+  theme's label above each pane: its number and name. The name is set with
+  `prefix T` (a pane option, `@dot_pane_name`; not restored by tmux-resurrect),
+  else it's the running command, Claude Code shown as `claude` rather than its
+  version. `prefix T` replaces the default pane title prompt: apps overwrite the
+  title (Claude Code keeps its session title there). Labels only show in windows
+  with splits: `~/.config/tmux/pane-labels.sh` -> `config/pane-labels.sh`, run by
+  tmux's hooks when panes come and go, turns `pane-border-status` on and off per
+  window.
 - Apps inside tmux follow the terminal's light / dark mode too: tmux answers their
   DSR 996 queries and forwards mode 2031 change reports (after re-reading the
   terminal's background, which Ghostty answers).
@@ -52,8 +60,8 @@ that survive closing the terminal, with windows (tabs) and panes (splits).
 
     The state is cleared when the session ends (`SessionEnd`).
   - Status line: the state icon before each window's name; other windows in
-    `attention` are drawn on red, and other sessions in `attention` are listed on the
-    right, on red.
+    `attention` get their number on red, and other sessions in `attention` are
+    listed on the right, on red.
   - `prefix + a`: a menu (`~/.config/tmux/claude-agents.sh` ->
     `config/claude-agents.sh`) with every pane running Claude Code, found by its
     `claude` process: state icon (a dot until it runs a hook), session and window,
@@ -73,6 +81,10 @@ that survive closing the terminal, with windows (tabs) and panes (splits).
 - Plugins, through [TPM](https://github.com/tmux-plugins/tpm): `install.sh` clones
   each `@plugin` of `tmux.conf` into `~/.local/share/tmux/plugins` (outside the repo,
   like oh-my-zsh); `prefix + I` / `prefix + U` install / update them by hand.
+  - [catppuccin/tmux](https://github.com/catppuccin/tmux) (MIT): the theme, at a
+    release tag (`#v2.3.2` in `tmux.conf`, cloned at that tag). `prefix + U`
+    doesn't move a tag: to update, change it, delete
+    `~/.local/share/tmux/plugins/tmux` and run `install.sh`.
   - [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect): saves and
     restores sessions, windows, panes (layout, current directory) and some programs:
     nvim (with its arguments, eg `nvim .`, without its open buffers), lazygit, and
