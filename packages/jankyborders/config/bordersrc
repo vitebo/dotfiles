@@ -8,12 +8,13 @@
 # dotfiles: Catppuccin colors following the macOS appearance (CLAUDE.md "Themes"):
 # AppleInterfaceStyle is "Dark" in dark mode and unset in light mode. SketchyBar
 # (packages/sketchybar) runs this script again when the appearance changes.
-# Active: mauve; inactive: surface1. (example: 0xffe2e2e3 / 0xff414550)
+# Active: green, which stands out from the mauve-to-pink wallpaper
+# (packages/wallpaper); inactive: surface1. (example: 0xffe2e2e3 / 0xff414550)
 if [ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" = "Dark" ]; then
-	active_color=0xffcba6f7    # Mocha
+	active_color=0xffa6e3a1    # Mocha
 	inactive_color=0xff45475a
 else
-	active_color=0xff8839ef    # Latte
+	active_color=0xff40a02b    # Latte
 	inactive_color=0xffbcc0cc
 fi
 
