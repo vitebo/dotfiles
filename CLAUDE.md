@@ -358,6 +358,11 @@ repo should behave is made (structure, conventions, tooling, workflow).
   - herdr's Claude Code hook is the script `herdr integration install claude`
     writes, versioned unchanged and linked like other tools' hooks; never that
     command, which writes an absolute path into `settings.json`.
+  - Claude uses herdr when it runs in a herdr pane: `herdr` links herdr's official
+    skill (`herdr --skill`, unchanged) and a rule (`~/.claude/rules/herdr.md`)
+    that overrides the skill's "only when the user mentions herdr" whenever
+    `HERDR_ENV=1`: worktrees via `herdr worktree create`, long-running commands in
+    sibling panes, other agents via `herdr agent start`.
   - Claude Code's agent teams run in-process (`teammateMode`): herdr has no agent
     teams support, and tmux teammates would live outside herdr.
   - Ghostty sends ESC + CR for `shift+enter` (Claude Code's new line): herdr

@@ -49,6 +49,18 @@ stays for servers and devcontainers. The two are never nested (see below).
     tmp="$(mktemp -d)" && CLAUDE_CONFIG_DIR="$tmp" herdr integration install claude \
       && cp "$tmp/hooks/herdr-agent-state.sh" packages/herdr/config/claude-hook.sh
     ```
+- Claude Code skill and rule, so Claude does its terminal work through herdr when
+  it runs in a herdr pane:
+  - `~/.claude/skills/herdr` -> `config/skill`: herdr's official skill, the output
+    of `herdr --skill` unchanged (the CLI's commands, IDs, agents, worktrees and
+    safety rules). Regenerate it after a herdr upgrade:
+    `herdr --skill > packages/herdr/config/skill/SKILL.md`.
+  - `~/.claude/rules/herdr.md` -> `config/claude-rule.md`: the official skill only
+    triggers when you mention herdr; this rule, always loaded, asks Claude to use
+    it whenever `HERDR_ENV=1`: worktrees with `herdr worktree create` (a workspace
+    linked to the repo's, under `~/.herdr/worktrees`), long-running commands in a
+    sibling pane, other agents with `herdr agent start`. Outside herdr it does
+    nothing.
 - `~/.config/zsh/35-herdr.zsh` -> `config/35-herdr.zsh`: `hz <query>` opens (or
   goes back to) a workspace in the directory [zoxide](../zoxide) finds, labelled
   after it, like tmux's `tz`. Outside herdr it then attaches; when herdr isn't
@@ -114,5 +126,5 @@ works with the mouse (click, drag borders, right-click menus).
 | `prefix alt+g` | lazygit in a popup |
 | `prefix s` / `prefix ?` | settings / all bindings |
 
-Prerequisites: none; [claude-code](../claude-code) for the hook,
+Prerequisites: none; [claude-code](../claude-code) for the hook, skill and rule,
 [lazygit](../lazygit) for the popup, [zoxide](../zoxide) and [jq](../jq) for `hz`.
