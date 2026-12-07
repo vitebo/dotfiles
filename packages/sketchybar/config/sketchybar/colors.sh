@@ -11,8 +11,9 @@ if [ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" = "Dark" ]; then
     POPUP_COLOR=0xff1e1e2e   # base: popup menus
     TEXT_COLOR=0xffcdd6f4    # text
     HIGHLIGHT_COLOR=0xff45475a  # surface1: focused workspace
-    ACTIVE_FG=0xff11111b     # crust, on mauve: items asking for attention
-    ACTIVE_BG=0xffcba6f7     # mauve
+    ACTIVE_FG=0xff11111b     # crust, on green: items asking for attention
+    ACTIVE_BG=0xffa6e3a1     # green, like the focused window border (jankyborders),
+                             # which stands out from the mauve-to-pink wallpaper
     DIMMED_COLOR=0xff6c7086  # overlay0
 else
     # Latte
@@ -20,7 +21,7 @@ else
     POPUP_COLOR=0xffeff1f5   # base
     TEXT_COLOR=0xff4c4f69    # text
     HIGHLIGHT_COLOR=0xffbcc0cc  # surface1
-    ACTIVE_FG=0xffeff1f5     # base, on mauve
-    ACTIVE_BG=0xff8839ef     # mauve
+    ACTIVE_FG=0xffeff1f5     # base, on green
+    ACTIVE_BG=0xff40a02b     # green
     DIMMED_COLOR=0xff9ca0b0  # overlay0
 fi
