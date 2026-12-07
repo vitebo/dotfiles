@@ -363,8 +363,14 @@ repo should behave is made (structure, conventions, tooling, workflow).
     that overrides the skill's "only when the user mentions herdr" whenever
     `HERDR_ENV=1`: worktrees via `herdr worktree create`, long-running commands in
     sibling panes, other agents via `herdr agent start`.
-  - Claude Code's agent teams run in-process (`teammateMode`): herdr has no agent
-    teams support, and tmux teammates would live outside herdr.
+  - Agent teams in herdr: Claude Code's teammates run in-process (`teammateMode`),
+    since herdr has no agent teams support and tmux teammates would live in a
+    separate tmux server outside herdr (tmux-continuum restoring into it, the
+    lead's `HERDR_PANE_ID` inherited). In a herdr pane, the rule replaces
+    teammates with Claude sessions started as herdr agents (one in a sibling
+    pane, several in a tab of their own, each in its own worktree when it edits
+    files), so each shows in the sidebar and resumes after a restart; subagents
+    stay for research only the lead needs.
   - Ghostty sends ESC + CR for `shift+enter` (Claude Code's new line): herdr
     drops the shift for apps that didn't turn on enhanced keys, eg `claude attach`.
 - **Packages own their shell env**: a package may ship `config/<NN>-<name>.zsh` and link

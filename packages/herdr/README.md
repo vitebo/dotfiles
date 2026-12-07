@@ -59,8 +59,9 @@ stays for servers and devcontainers. The two are never nested (see below).
     triggers when you mention herdr; this rule, always loaded, asks Claude to use
     it whenever `HERDR_ENV=1`: worktrees with `herdr worktree create` (a workspace
     linked to the repo's, under `~/.herdr/worktrees`), long-running commands in a
-    sibling pane, other agents with `herdr agent start`. Outside herdr it does
-    nothing.
+    sibling pane, and other agents, teammates included, as Claude sessions
+    started with `herdr agent start` (in a sibling pane, or in a tab of their own
+    when there are several). Outside herdr it does nothing.
 - `~/.config/zsh/35-herdr.zsh` -> `config/35-herdr.zsh`: `hz <query>` opens (or
   goes back to) a workspace in the directory [zoxide](../zoxide) finds, labelled
   after it, like tmux's `tz`. Outside herdr it then attaches; when herdr isn't
@@ -85,8 +86,18 @@ Don't run one inside the other:
 - herdr removes `TMUX` from its panes, so the [tmux](../tmux) Claude hook does
   nothing there.
 - Claude Code's agent teams run in-process (`"teammateMode": "in-process"`, see
-  [claude-code](../claude-code)): herdr has no agent teams support, and teammates
-  in tmux would be outside herdr.
+  [claude-code](../claude-code)): herdr has no agent teams support, so in herdr
+  the rule above has Claude start each worker as a herdr agent instead of a
+  teammate. Each one shows in the sidebar, asks for permissions in its own pane,
+  and is resumed after a restart. What's lost is the team's shared task list and
+  mailbox: the lead sends the work with `herdr agent prompt` and reads it back
+  with `herdr agent read`.
+- `"teammateMode": "tmux"` isn't used: it opens the teammates in a separate tmux
+  server, only visible by attaching to it from a herdr pane (tmux inside herdr).
+  With no other tmux server running, tmux-continuum would also restore the last
+  save into it and save over the saves every 15 minutes, and the teammates would
+  inherit the lead's `HERDR_PANE_ID`, so herdr's hook would report them as the
+  lead's pane.
 
 Moving a Claude session from tmux to herdr: leave it in tmux (`/exit`), then in a
 herdr pane in the same directory run `claude --resume` and pick the conversation
