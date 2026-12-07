@@ -16,20 +16,25 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
   a background Bash command. Quick commands stay in Bash.
 - Other agents working alongside (a reviewer, parallel tasks the user wants to
   follow, work you'd give agent teams' teammates): Claude Code can't open
-  teammates in herdr, so start each one as its own Claude with
-  `herdr agent start <name> --kind claude --pane <id>` instead. One agent goes in
-  a sibling pane; several get a tab of their own
-  (`herdr tab create --cwd "$PWD" --label <name> --no-focus`: the first one in
-  its root pane, the others in `herdr pane split` panes). Agents that edit files
-  each get their own worktree (above) and start in its workspace.
-  - Send all the tasks with `herdr agent prompt` without `--wait`, so they run
-    in parallel, then `herdr agent wait` each one (a background Bash command for
-    long tasks). A `blocked` agent waits for the user: tell them, don't answer
-    for it.
-  - Read a short reply with `herdr agent read <name> --source visible` (Claude
-    Code's screen doesn't reach the scrollback `recent` reads); ask for a longer
-    result as a Markdown file, replied with its path.
-  - Close the tab when the work is done and the user agrees.
+  teammates in herdr, so start each one as its own Claude in a pane instead.
+  - Panes: one agent goes in a sibling pane, several in a tab of their own
+    (`herdr tab create --label <name>`, then `herdr pane split`), one that edits
+    files in a pane split from its worktree's root pane (above). Create each
+    with `--cwd <dir> --no-focus --env CLAUDE_CODE_DISABLE_AGENT_VIEW=1` (splits
+    don't inherit it): otherwise `claude` can open the agents view.
+  - Start: `herdr agent start <name> --kind claude --pane <id>`, no prompt after
+    `--` (it would wait for the whole first turn and lose the name on timeout).
+    `agent_pane_busy` on a new pane: its shell is still loading, retry.
+  - Task: `herdr agent prompt <name> "<one line>"` without `--wait` to each
+    agent, so they run in parallel (a long task goes in a briefing file the line
+    points to), then `herdr agent wait` each one, in a background Bash command
+    when long. A `blocked` agent waits for the user: tell them, don't answer.
+  - Read with `herdr agent read <name> --source visible`: a session shows its
+    `❯` input box and status line, while "describe a task for a new session" is
+    the agents view (a pane without the env). Ask for long results as a
+    Markdown file, replied with its path.
+  - End, when the user agrees: close the tab or panes you created (and
+    `claude stop <id>` any background session, ids in `claude agents --json`).
   - Subagents stay fine for research whose result only Claude needs.
 - Keep the skill's safety rules: `--no-focus`, IDs from the JSON responses, never
   close workspaces, tabs or panes you didn't create.

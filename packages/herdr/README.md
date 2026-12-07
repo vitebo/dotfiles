@@ -62,6 +62,11 @@ stays for servers and devcontainers. The two are never nested (see below).
     sibling pane, and other agents, teammates included, as Claude sessions
     started with `herdr agent start` (in a sibling pane, or in a tab of their own
     when there are several). Outside herdr it does nothing.
+    Their panes are created with `CLAUDE_CODE_DISABLE_AGENT_VIEW=1`: with Claude
+    Code's "Open agents view by default" (`/config`), a bare `claude` opens the
+    agents view instead of a session. The task isn't passed to `agent start`
+    (which would then wait for the whole first turn, and lose the agent's name
+    on timeout) but sent with `herdr agent prompt`, so the agents run in parallel.
 - `~/.config/zsh/35-herdr.zsh` -> `config/35-herdr.zsh`: `hz <query>` opens (or
   goes back to) a workspace in the directory [zoxide](../zoxide) finds, labelled
   after it, like tmux's `tz`. Outside herdr it then attaches; when herdr isn't
