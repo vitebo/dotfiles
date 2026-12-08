@@ -41,8 +41,12 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
     `❯` input box and status line, while "describe a task for a new session" is
     the agents view (a pane without the env). Ask for long results as a
     Markdown file, replied with its path.
-  - End, when the user agrees: close the tab or panes you created (and
-    `claude stop <id>` any background session, ids in `claude agents --json`).
+  - End each agent as soon as you no longer need it (result read, no more
+    tasks for it): `herdr pane close <id>` ends its Claude (`claude --resume`
+    keeps the conversation) and frees room in the layout; a tab's last pane
+    closes the tab. Keep it only while the user works in it (its pane focused)
+    or asked to keep it. Stop any background session you started with
+    `claude stop <id>` (ids in `claude agents --json`).
   - Subagents stay fine for research whose result only Claude needs.
 - Keep the skill's safety rules: `--no-focus`, IDs from the JSON responses, never
   close workspaces, tabs or panes you didn't create.

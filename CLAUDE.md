@@ -369,7 +369,8 @@ repo should behave is made (structure, conventions, tooling, workflow).
     lead's `HERDR_PANE_ID` inherited). In a herdr pane, the rule replaces
     teammates with Claude sessions started as herdr agents (each in its own
     worktree when it edits files), so each shows in the sidebar and resumes
-    after a restart; subagents stay for research only the lead needs.
+    after a restart; Claude closes each one's pane as soon as it no longer needs
+    it. Subagents stay for research only the lead needs.
   - Panes Claude creates in herdr: a tab is at most a 2×2 grid (4 panes) and
     Claude's own pane keeps the full-height left column, so up to two go next
     to it; a new tab only when that's full, filled as a 2×2 grid before the next.
