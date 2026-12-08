@@ -86,7 +86,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.claude/hooks/herdr-agent-state.sh\"; [ ! -f \"$f\" ] || bash \"$f\" session",
+            "command": "f=\"$HOME/.claude/hooks/herdr-agent-state.sh\"; [ -n \"${CLAUDE_JOB_DIR:-}\" ] || [ ! -f \"$f\" ] || bash \"$f\" session",
             "timeout": 10
           }
         ]

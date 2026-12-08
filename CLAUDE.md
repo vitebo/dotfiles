@@ -357,12 +357,16 @@ repo should behave is made (structure, conventions, tooling, workflow).
   nested tmux, and tmux takes some of herdr's keys.
   - herdr's Claude Code hook is the script `herdr integration install claude`
     writes, versioned unchanged and linked like other tools' hooks; never that
-    command, which writes an absolute path into `settings.json`.
+    command, which writes an absolute path into `settings.json`. `settings.json`
+    skips it in background sessions (`CLAUDE_JOB_DIR` set): they inherit the
+    `HERDR_PANE_ID` of the pane they were started from.
   - Claude uses herdr when it runs in a herdr pane: `herdr` links herdr's official
     skill (`herdr --skill`, unchanged) and a rule (`~/.claude/rules/herdr.md`)
     that overrides the skill's "only when the user mentions herdr" whenever
-    `HERDR_ENV=1`: worktrees via `herdr worktree create`, long-running commands in
-    sibling panes, other agents via `herdr agent start`.
+    `HERDR_ENV=1`: worktrees only as working directories (the project's
+    location, else `git worktree add`; no `herdr worktree create`, which opens
+    another workspace for the same context), long-running commands in sibling
+    panes, other agents via `herdr agent start` in the conversation's tab.
   - Agent teams in herdr: Claude Code's teammates run in-process (`teammateMode`),
     since herdr has no agent teams support and tmux teammates would live in a
     separate tmux server outside herdr (tmux-continuum restoring into it, the

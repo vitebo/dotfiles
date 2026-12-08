@@ -5,14 +5,20 @@ the user may want to watch through herdr, so it shows in herdr's sidebar. This
 counts as the user asking to use Herdr: load the `herdr` skill for the commands.
 Outside herdr (`HERDR_ENV` unset), ignore this file.
 
-- Git worktrees: `herdr worktree create --cwd "$PWD" --branch <name> --no-focus`
-  (it opens a workspace linked to the repo's, under `~/.herdr/worktrees`) instead
-  of `git worktree add` or Claude Code's own worktree tools. Work there with
-  absolute paths; remove with `herdr worktree remove --workspace <id>` only the
-  worktrees you created, and only when the user agrees.
+- Your pane is `HERDR_PANE_ID` (`--current`), except in a background session
+  (`CLAUDE_JOB_DIR` set), which inherits the variables of the pane it was
+  started from. There, your pane is the one whose `terminal_title_stripped`
+  (`herdr pane list`) is your session's `name` (`claude agents --json`, by
+  `sessionId` = `$CLAUDE_CODE_SESSION_ID`). Not exactly one: ask the user where
+  to open panes, never fall back to a subagent or a new workspace.
+- Git worktrees: where the project's rules put them, else `git worktree add`;
+  not `herdr worktree create`, which always opens another workspace for the
+  same context. A worktree is only a working directory: who works in it (you or
+  an agent) stays in your tab, with absolute paths. Remove only the worktrees
+  you created, and only when the user agrees.
 - Layout of the panes you create: a tab holds at most 4 panes, as a 2×2 grid,
   and your own pane keeps at least the full-height left column (never split it
-  down). Stay in your tab while it has room (`herdr pane layout --current`:
+  down). Stay in your tab while it has room (`herdr pane layout --pane <yours>`:
   fewer than 3 panes and yours at full height): the first pane splits yours
   right, the second splits the right column down. Only then open a new tab, and
   fill it as a 2×2 grid (split its root pane right, then each column down)
@@ -26,17 +32,20 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
   follow, work you'd give agent teams' teammates): Claude Code can't open
   teammates in herdr, so start each one as its own Claude in a pane instead.
   - Panes: placed by the layout above (a new tab is `herdr tab create --label
-    <name>`); one that edits files goes in a pane split from its worktree's root
-    pane (above). Create each with `--cwd <dir> --no-focus --env
-    CLAUDE_CODE_DISABLE_AGENT_VIEW=1` (splits don't inherit it): otherwise
-    `claude` can open the agents view.
+    <name>`), also for one that edits files in its own worktree. Create each
+    with `--no-focus --env CLAUDE_CODE_DISABLE_AGENT_VIEW=1` (splits don't
+    inherit it; otherwise `claude` can open the agents view) and `--cwd` where
+    the agent loads the project's config (usually your cwd, not the worktree:
+    give it the worktree's absolute path in its task).
   - Start: `herdr agent start <name> --kind claude --pane <id>`, no prompt after
-    `--` (it would wait for the whole first turn and lose the name on timeout).
-    `agent_pane_busy` on a new pane: its shell is still loading, retry.
+    `--` (it would wait for the whole first turn and lose the name on timeout;
+    flags like `--agent <name>` are fine). `agent_pane_busy` on a new pane: its
+    shell is still loading, retry.
   - Task: `herdr agent prompt <name> "<one line>"` without `--wait` to each
     agent, so they run in parallel (a long task goes in a briefing file the line
     points to), then `herdr agent wait` each one, in a background Bash command
-    when long. A `blocked` agent waits for the user: tell them, don't answer.
+    when long; a wait across a `pane move` ends with `agent_not_running`: wait
+    again by name. A `blocked` agent waits for the user: tell them, don't answer.
   - Read with `herdr agent read <name> --source visible`: a session shows its
     `❯` input box and status line, while "describe a task for a new session" is
     the agents view (a pane without the env). Ask for long results as a

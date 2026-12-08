@@ -32,7 +32,8 @@ stays for servers and devcontainers. The two are never nested (see below).
   and keeping the comments: review them with git like any other change.
 - Claude Code: `~/.claude/hooks/herdr-agent-state.sh` -> `config/claude-hook.sh`,
   run on `SessionStart` by `~/.claude/settings.json` ([claude-code](../claude-code))
-  only when the file exists. It sends the session id to herdr's socket, so after
+  only when the file exists, and never in a background session (`CLAUDE_JOB_DIR`
+  set, see below). It sends the session id to herdr's socket, so after
   a restart herdr reopens each pane's Claude with `claude --resume <id>` (its
   exact conversation). It does nothing outside herdr, and needs `python3` (macOS
   has it with the Command Line Tools). The working / blocked / done states don't
@@ -57,8 +58,9 @@ stays for servers and devcontainers. The two are never nested (see below).
     `herdr --skill > packages/herdr/config/skill/SKILL.md`.
   - `~/.claude/rules/herdr.md` -> `config/claude-rule.md`: the official skill only
     triggers when you mention herdr; this rule, always loaded, asks Claude to use
-    it whenever `HERDR_ENV=1`: worktrees with `herdr worktree create` (a workspace
-    linked to the repo's, under `~/.herdr/worktrees`), long-running commands in a
+    it whenever `HERDR_ENV=1`: worktrees only as working directories (where the
+    project says, else `git worktree add`; never `herdr worktree create`, which
+    opens another workspace for the same context), long-running commands in a
     pane, and other agents, teammates included, as Claude sessions started with
     `herdr agent start`, each closed with its pane once Claude no longer needs
     it. Outside herdr it does nothing.
@@ -116,9 +118,13 @@ after a restart.
 
 Background sessions (Claude Code's agent view, `claude --bg`) opened in a pane run
 `claude attach <id>`: herdr detects them, but their hook runs in Claude Code's
-daemon, outside the pane, so herdr gets no session to resume (after a restart,
-attach them again). They don't turn on enhanced keys either, so a real
-`shift+enter` reaches them as a plain enter: [ghostty](../ghostty) sends ESC + CR
+daemon with the variables of the pane they were started from (`HERDR_PANE_ID`
+included), so it would report them to that pane, not the one showing them:
+`settings.json` skips it when `CLAUDE_JOB_DIR` is set, and herdr gets no
+session to resume (after a restart, attach them again). For the same reason
+the rule finds a background session's pane by its title, not `HERDR_PANE_ID`.
+They don't turn on enhanced keys either, so a real `shift+enter` reaches them
+as a plain enter: [ghostty](../ghostty) sends ESC + CR
 for it instead, a new line in Claude Code (also `option+enter` or `ctrl+j`).
 
 ## Cheatsheet
