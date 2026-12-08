@@ -367,10 +367,12 @@ repo should behave is made (structure, conventions, tooling, workflow).
     since herdr has no agent teams support and tmux teammates would live in a
     separate tmux server outside herdr (tmux-continuum restoring into it, the
     lead's `HERDR_PANE_ID` inherited). In a herdr pane, the rule replaces
-    teammates with Claude sessions started as herdr agents (one in a sibling
-    pane, several in a tab of their own, each in its own worktree when it edits
-    files), so each shows in the sidebar and resumes after a restart; subagents
-    stay for research only the lead needs.
+    teammates with Claude sessions started as herdr agents (each in its own
+    worktree when it edits files), so each shows in the sidebar and resumes
+    after a restart; subagents stay for research only the lead needs.
+  - Panes Claude creates in herdr: a tab is at most a 2×2 grid (4 panes) and
+    Claude's own pane keeps the full-height left column, so up to two go next
+    to it; a new tab only when that's full, filled as a 2×2 grid before the next.
   - Ghostty sends ESC + CR for `shift+enter` (Claude Code's new line): herdr
     drops the shift for apps that didn't turn on enhanced keys, eg `claude attach`.
 - **Packages own their shell env**: a package may ship `config/<NN>-<name>.zsh` and link

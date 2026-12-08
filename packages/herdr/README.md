@@ -59,9 +59,12 @@ stays for servers and devcontainers. The two are never nested (see below).
     triggers when you mention herdr; this rule, always loaded, asks Claude to use
     it whenever `HERDR_ENV=1`: worktrees with `herdr worktree create` (a workspace
     linked to the repo's, under `~/.herdr/worktrees`), long-running commands in a
-    sibling pane, and other agents, teammates included, as Claude sessions
-    started with `herdr agent start` (in a sibling pane, or in a tab of their own
-    when there are several). Outside herdr it does nothing.
+    pane, and other agents, teammates included, as Claude sessions started with
+    `herdr agent start`. Outside herdr it does nothing.
+    The panes Claude creates follow one layout: a tab is at most a 2×2 grid (4
+    panes) and Claude's own pane keeps the full-height left column, so up to two
+    panes go next to it, stacked in the right column; a new tab opens only when
+    that's full, and fills as a 2×2 grid before the next one.
     Their panes are created with `CLAUDE_CODE_DISABLE_AGENT_VIEW=1`: with Claude
     Code's "Open agents view by default" (`/config`), a bare `claude` opens the
     agents view instead of a session. The task isn't passed to `agent start`

@@ -10,18 +10,26 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
   of `git worktree add` or Claude Code's own worktree tools. Work there with
   absolute paths; remove with `herdr worktree remove --workspace <id>` only the
   worktrees you created, and only when the user agrees.
+- Layout of the panes you create: a tab holds at most 4 panes, as a 2×2 grid,
+  and your own pane keeps at least the full-height left column (never split it
+  down). Stay in your tab while it has room (`herdr pane layout --current`:
+  fewer than 3 panes and yours at full height): the first pane splits yours
+  right, the second splits the right column down. Only then open a new tab, and
+  fill it as a 2×2 grid (split its root pane right, then each column down)
+  before opening another.
 - Long-running commands (dev servers, watchers, long test or build runs): a
-  sibling pane (`herdr pane split --current --cwd "$PWD" --no-focus`, then
-  `herdr pane run`), read with `herdr pane read` / `pane wait-output`, instead of
-  a background Bash command. Quick commands stay in Bash.
+  pane placed by the layout above (`herdr pane split <pane> --direction
+  right|down --cwd "$PWD" --no-focus`, then `herdr pane run`), read with
+  `herdr pane read` / `pane wait-output`, instead of a background Bash command.
+  Quick commands stay in Bash.
 - Other agents working alongside (a reviewer, parallel tasks the user wants to
   follow, work you'd give agent teams' teammates): Claude Code can't open
   teammates in herdr, so start each one as its own Claude in a pane instead.
-  - Panes: one agent goes in a sibling pane, several in a tab of their own
-    (`herdr tab create --label <name>`, then `herdr pane split`), one that edits
-    files in a pane split from its worktree's root pane (above). Create each
-    with `--cwd <dir> --no-focus --env CLAUDE_CODE_DISABLE_AGENT_VIEW=1` (splits
-    don't inherit it): otherwise `claude` can open the agents view.
+  - Panes: placed by the layout above (a new tab is `herdr tab create --label
+    <name>`); one that edits files goes in a pane split from its worktree's root
+    pane (above). Create each with `--cwd <dir> --no-focus --env
+    CLAUDE_CODE_DISABLE_AGENT_VIEW=1` (splits don't inherit it): otherwise
+    `claude` can open the agents view.
   - Start: `herdr agent start <name> --kind claude --pane <id>`, no prompt after
     `--` (it would wait for the whole first turn and lose the name on timeout).
     `agent_pane_busy` on a new pane: its shell is still loading, retry.
