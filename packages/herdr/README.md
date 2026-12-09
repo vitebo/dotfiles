@@ -27,6 +27,13 @@ stays for servers and devcontainers. The two are never nested (see below).
     order (navigate mode has no keys for the agents list; unset by default).
   - `prefix alt+g` (left `option` is `alt` in Ghostty): [lazygit](../lazygit) in
     a popup, on the focused pane's repo (`HERDR_ACTIVE_PANE_CWD`); `q` closes it.
+  - `ui.tab_bar_right`: the right end of the tab bar shows the mac the panes run
+    on, its local hostname (`scutil --get LocalHostName`), so a window attached
+    with `herdr --remote` isn't mistaken for the local herdr. The entry is
+    presentation, read from the local config, but its command runs on the Herdr
+    server, so it names the remote mac. Each mac's local hostname is set by hand
+    to name the device (System Settings > General > Sharing > Local hostname,
+    eg `work`): `hostname` (herdr's `hostname` entry) is often just `Mac`.
 
   The settings panel (`prefix s`) writes its changes into this file, in place
   and keeping the comments: review them with git like any other change.
