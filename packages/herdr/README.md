@@ -25,6 +25,9 @@ stays for servers and devcontainers. The two are never nested (see below).
     `↑/↓`; panes above / below move to `ctrl+j/k` (`h/l` and `←/→` stay on panes).
   - `prefix a` / `prefix shift+a`: next / previous agent, in the sidebar's agents
     order (navigate mode has no keys for the agents list; unset by default).
+  - `prefix alt+w`: pick an existing git worktree and open it as a workspace
+    (unset by default). `remove_worktree` stays unset: a worktree that is a full
+    environment is removed by its project's command (see below).
   - `prefix alt+g` (left `option` is `alt` in Ghostty): [lazygit](../lazygit) in
     a popup, on the focused pane's repo (`HERDR_ACTIVE_PANE_CWD`); `q` closes it.
   - `ui.tab_bar_right`: the right end of the tab bar shows the mac the panes run
@@ -71,6 +74,8 @@ stays for servers and devcontainers. The two are never nested (see below).
     pane, and other agents, teammates included, as Claude sessions started with
     `herdr agent start`, each closed with its pane once Claude no longer needs
     it. Outside herdr it does nothing.
+    The exception is a project whose own command creates worktrees as full
+    environments: each one gets its own workspace (see below).
     The panes Claude creates follow one layout: a tab is at most a 2×2 grid (4
     panes) and Claude's own pane keeps the full-height left column, so up to two
     panes go next to it, stacked in the right column; a new tab opens only when
@@ -85,12 +90,31 @@ stays for servers and devcontainers. The two are never nested (see below).
   after it, like tmux's `tz`. Outside herdr it then attaches; when herdr isn't
   running, it starts herdr in that directory (herdr restores its saved
   workspaces: run `hz` again from inside if another one has the focus).
+  `hw` and `hwprune` open and close the workspaces of git worktrees (see below).
 - Upgrades go through `brew upgrade herdr`; `herdr update` is only for herdr's
   own installer.
 - Not versioned: sessions, logs and layout snapshots (`~/.config/herdr/sessions`,
   `~/.local/state/herdr`). `uninstall.sh` keeps them.
 
 mac only: Claude Code runs on the host, and devcontainers keep tmux.
+
+## Worktrees as environments
+
+For projects where each git worktree is a full environment, with its own stack,
+created and removed by a command of the project; herdr only shows them:
+
+- `hw [path]` opens an existing worktree (its root; default: the current
+  directory) as a workspace labelled after its folder, or goes back to it. Herdr
+  groups it under the main checkout's workspace, opening that one too when needed.
+  `prefix alt+w` does the same from a list.
+- `hwprune` closes the workspaces whose worktree no longer exists: run it after
+  the project's command removes one. Other workspaces stay.
+- Never remove one with herdr (`herdr worktree remove`, or its `remove_worktree`
+  action): it skips the project's cleanup, and deletes nested repos ignored by git
+  without checking for pending changes. A locked worktree (`git worktree lock`)
+  makes it fail, so leave it locked.
+- Wrappers joining a project's command with `hw` / `hwprune` go in
+  `~/.zshrc.local`, not here.
 
 ## herdr and tmux
 
@@ -144,6 +168,7 @@ works with the mouse (click, drag borders, right-click menus).
 | `herdr` | attach to the default session (starts the server when needed) |
 | `prefix q` | detach (everything keeps running) |
 | `prefix shift+n` / `prefix shift+g` | new workspace / new workspace on a new git worktree |
+| `prefix alt+w` | open an existing git worktree as a workspace |
 | `prefix w` | workspace navigation: `j/k` pick a workspace, `enter` goes there; `h/l` and `ctrl+j/k` panes; `esc` to leave |
 | `prefix g` | goto: every agent and terminal; `b/w/i/d` show blocked / working / idle / done, `/` search, `enter` jumps |
 | `prefix c` / `prefix 1` … `9` / `prefix n` / `p` | new tab / go to tab / next / previous |
@@ -160,4 +185,5 @@ works with the mouse (click, drag borders, right-click menus).
 | `prefix s` / `prefix ?` | settings / all bindings |
 
 Prerequisites: none; [claude-code](../claude-code) for the hook, skill and rule,
-[lazygit](../lazygit) for the popup, [zoxide](../zoxide) and [jq](../jq) for `hz`.
+[lazygit](../lazygit) for the popup, [jq](../jq) for `hw`, `hwprune` and `hz`,
+[zoxide](../zoxide) for `hz`.

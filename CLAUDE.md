@@ -367,6 +367,14 @@ repo should behave is made (structure, conventions, tooling, workflow).
     location, else `git worktree add`; no `herdr worktree create`, which opens
     another workspace for the same context), long-running commands in sibling
     panes, other agents via `herdr agent start` in the conversation's tab.
+  - Worktrees as full environments: when a project's own command creates worktrees
+    with their own stack, each one is a herdr workspace, the exception to
+    "worktrees only as working directories". The project's command creates and
+    removes them; herdr only opens (`hw`, `prefix alt+w`) and closes (`hwprune`)
+    their workspaces. `remove_worktree` stays unbound and Claude never runs
+    `herdr worktree remove`: it deletes nested repos ignored by git without
+    checking for pending changes. Wrappers naming a project go in
+    `~/.zshrc.local`.
   - Agent teams in herdr: Claude Code's teammates run in-process (`teammateMode`),
     since herdr has no agent teams support and tmux teammates would live in a
     separate tmux server outside herdr (tmux-continuum restoring into it, the

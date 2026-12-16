@@ -103,6 +103,9 @@ name = "terminal"
 # new_worktree = "prefix+shift+g"
 # open_worktree = ""    # optional, unset by default
 # remove_worktree = ""  # optional, unset by default; opens confirmation
+# dotfiles: prefix+alt+w opens an existing worktree as a workspace. remove_worktree
+# stays unset: the project's own command removes a worktree (and what runs in it).
+open_worktree = "prefix+alt+w"
 # rename_workspace = "prefix+shift+w"
 # close_workspace = "prefix+shift+d"
 # previous_workspace = "" # optional, unset by default

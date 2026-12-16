@@ -16,6 +16,15 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
   same context. A worktree is only a working directory: who works in it (you or
   an agent) stays in your tab, with absolute paths. Remove only the worktrees
   you created, and only when the user agrees.
+  - Exception: the project has its own command that creates worktrees as full
+    environments (own stack). Create it with that command, then open it in its
+    own workspace: `herdr worktree open --cwd <main checkout> --path <worktree>
+    --label <name> --no-focus`. Start its agents there, with `--cwd` at the
+    worktree's root (it has the project's config), in panes placed by the same
+    layout as below.
+  - Remove it only with the project's command, when the user agrees, then close
+    its workspace. Never `herdr worktree remove`, and never unlock the worktree:
+    it deletes nested repos ignored by git without checking for pending changes.
 - Layout of the panes you create: a tab holds at most 4 panes, as a 2×2 grid,
   and your own pane keeps at least the full-height left column (never split it
   down). Stay in your tab while it has room (`herdr pane layout --pane <yours>`:
@@ -36,7 +45,8 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
     with `--no-focus --env CLAUDE_CODE_DISABLE_AGENT_VIEW=1` (splits don't
     inherit it; otherwise `claude` can open the agents view) and `--cwd` where
     the agent loads the project's config (usually your cwd, not the worktree:
-    give it the worktree's absolute path in its task).
+    give it the worktree's absolute path in its task; a full-environment
+    worktree is the exception above).
   - Start: `herdr agent start <name> --kind claude --pane <id>`, no prompt after
     `--` (it would wait for the whole first turn and lose the name on timeout;
     flags like `--agent <name>` are fine). `agent_pane_busy` on a new pane: its
