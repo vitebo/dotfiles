@@ -375,18 +375,20 @@ repo should behave is made (structure, conventions, tooling, workflow).
   - Claude uses herdr when it runs in a herdr pane: `herdr` links herdr's official
     skill (`herdr --skill`, unchanged) and a rule (`~/.claude/rules/herdr.md`)
     that overrides the skill's "only when the user mentions herdr" whenever
-    `HERDR_ENV=1`: worktrees only as working directories (the project's
-    location, else `git worktree add`; no `herdr worktree create`, which opens
-    another workspace for the same context), long-running commands in sibling
-    panes, other agents via `herdr agent start` in the conversation's tab.
+    `HERDR_ENV=1`: worktrees also opened in herdr (below), long-running commands in
+    sibling panes, other agents via `herdr agent start` in the conversation's tab.
+  - Every git worktree Claude creates is also opened in herdr, always, under the
+    workspace its agent runs in (`herdr worktree open --workspace`), so it's visible
+    and one key away. Git, Claude Code or the project's command creates it and herdr
+    only opens it, so one rule covers them all (not `herdr worktree create`). Claude
+    and its agents keep working from their own tab, in absolute paths.
   - Worktrees as full environments: when a project's own command creates worktrees
-    with their own stack, each one is a herdr workspace, the exception to
-    "worktrees only as working directories". The project's command creates and
-    removes them; herdr only opens (`hw`, `prefix alt+w`) and closes (`hwprune`)
-    their workspaces. `remove_worktree` stays unbound and Claude never runs
-    `herdr worktree remove`: it deletes nested repos ignored by git without
-    checking for pending changes. Wrappers naming a project go in
-    `~/.zshrc.local`.
+    with their own stack, the agents work in the worktree's workspace instead. The
+    project's command creates and removes them; herdr only opens (`hw`,
+    `prefix alt+w`) and closes (`hwprune`) their workspaces. `remove_worktree` stays
+    unbound and Claude never runs `herdr worktree remove`: it deletes nested repos
+    ignored by git without checking for pending changes. Wrappers naming a project
+    go in `~/.zshrc.local`.
   - Agent teams in herdr: Claude Code's teammates run in-process (`teammateMode`),
     since herdr has no agent teams support and tmux teammates would live in a
     separate tmux server outside herdr (tmux-continuum restoring into it, the

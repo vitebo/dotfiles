@@ -11,20 +11,25 @@ Outside herdr (`HERDR_ENV` unset), ignore this file.
   (`herdr pane list`) is your session's `name` (`claude agents --json`, by
   `sessionId` = `$CLAUDE_CODE_SESSION_ID`). Not exactly one: ask the user where
   to open panes, never fall back to a subagent or a new workspace.
-- Git worktrees: where the project's rules put them, else `git worktree add`;
-  not `herdr worktree create`, which always opens another workspace for the
-  same context. A worktree is only a working directory: who works in it (you or
-  an agent) stays in your tab, with absolute paths. Remove only the worktrees
-  you created, and only when the user agrees.
-  - Exception: the project has its own command that creates worktrees as full
-    environments (own stack). Create it with that command, then open it in its
-    own workspace: `herdr worktree open --cwd <main checkout> --path <worktree>
-    --label <name> --no-focus`. Start its agents there, with `--cwd` at the
-    worktree's root (it has the project's config), in panes placed by the same
-    layout as below.
-  - Remove it only with the project's command, when the user agrees, then close
-    its workspace. Never `herdr worktree remove`, and never unlock the worktree:
-    it deletes nested repos ignored by git without checking for pending changes.
+- Git worktrees: create them where the project's rules say, else with your worktree
+  tool or `git worktree add`. Always, right after creating one, open it in herdr
+  too, inside the workspace you run in (it shows under it in the sidebar):
+  `herdr worktree open --workspace <yours> --path <worktree> --label <name>
+  --no-focus`.
+  - Yours is `HERDR_WORKSPACE_ID`; in a background session, the `workspace_id` of
+    your pane, found as above. If it isn't in that repo (`worktree_not_found`,
+    `not_git_worktree`), use `--cwd <the repo's main checkout>` instead of
+    `--workspace`.
+  - That workspace is for the user to follow the worktree: who works in it (you or
+    an agent) stays in your tab, with absolute paths. Exception: the project's own
+    command created it as a full environment (own stack). Then start its agents in
+    its workspace, with `--cwd` at the worktree's root (it has the project's
+    config), in panes placed by the same layout as below.
+  - Remove only the worktrees you created, and only when the user agrees: the way
+    they were created (the project's command, your tool or `git worktree remove`),
+    then `herdr workspace close` its workspace. Never `herdr worktree remove`, and
+    never unlock a full environment's worktree: herdr deletes nested repos ignored
+    by git without checking for pending changes.
 - Layout of the panes you create: a tab holds at most 4 panes, as a 2×2 grid,
   and your own pane keeps at least the full-height left column (never split it
   down). Stay in your tab while it has room (`herdr pane layout --pane <yours>`:

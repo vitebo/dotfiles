@@ -63,6 +63,13 @@ hwprune                                     # closes its workspace
 | `no herdr server is running` | start it with `herdr`, then run `hw` again |
 | `worktree actions require a workspace inside a Git work tree` | `prefix alt+w` in a workspace that isn't a repo: go to one of the repo's first |
 
+### Worktrees Claude creates
+
+Each git worktree Claude creates in herdr also shows up in the sidebar, under the
+workspace it was asked in, without taking the focus: go there to see its files or run
+something in it. Claude itself keeps working from its own pane, and closes that
+workspace when the worktree is removed, after you agree.
+
 ### Worktrees that are full environments
 
 In some projects each worktree is a full environment, with its own stack, created
@@ -165,14 +172,11 @@ place of `git worktree add` / `remove` above.
     `herdr --skill > packages/herdr/config/skill/SKILL.md`.
   - `~/.claude/rules/herdr.md` -> `config/claude-rule.md`: the official skill only
     triggers when you mention herdr; this rule, always loaded, asks Claude to use
-    it whenever `HERDR_ENV=1`: worktrees only as working directories (where the
-    project says, else `git worktree add`; never `herdr worktree create`, which
-    opens another workspace for the same context), long-running commands in a
+    it whenever `HERDR_ENV=1`: each git worktree it creates also opened in herdr,
+    under the workspace it runs in (see above), long-running commands in a
     pane, and other agents, teammates included, as Claude sessions started with
     `herdr agent start`, each closed with its pane once Claude no longer needs
     it. Outside herdr it does nothing.
-    The exception is a project whose own command creates worktrees as full
-    environments: each one gets its own workspace (see above).
     The panes Claude creates follow one layout: a tab is at most a 2×2 grid (4
     panes) and Claude's own pane keeps the full-height left column, so up to two
     panes go next to it, stacked in the right column; a new tab opens only when
