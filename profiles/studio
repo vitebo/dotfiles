@@ -1,6 +1,7 @@
 # iMac.
 
 preset mac
+package vlc
 
 # Built-in display without a notch: nothing reserved above SketchyBar (see
 # packages/aerospace/config/aerospace.toml).
