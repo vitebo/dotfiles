@@ -182,7 +182,7 @@ repo should behave is made (structure, conventions, tooling, workflow).
   prerequisites, Ghostty, Claude Code, AeroSpace, SketchyBar, JankyBorders, tree,
   fastfetch, bat, delta, fd, eza, fzf, zoxide, tmux, gh, jq, Docker Desktop, Slack,
   the AWS CLI, mise (Node.js 22), lazygit, lazydocker, k9s, kubectl, Helm, Chrome,
-  AWS Client VPN, Chrome DevTools MCP, Grafana MCP, Grafana Kiosk, cloudflared, NordPass, chafa,
+  AWS Client VPN, Chrome DevTools MCP, Grafana MCP, Grafana Kiosk, cloudflared, NordPass, VLC, chafa,
   btop, Claude Desktop, herdr, a Catppuccin wallpaper, the Dev Containers CLI and the Mermaid CLI for now;
   oh-my-zsh with its defaults.
 - **Project tools stay in the project's devcontainer**: tools a project needs at work

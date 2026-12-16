@@ -150,6 +150,7 @@ DOT_PM=brew bash install.sh work       # force a package manager
 | [cloudflared](packages/cloudflared/README.md) | cloudflared, exposes a local server on a public URL (Cloudflare Tunnel) |
 | [nordpass](packages/nordpass/README.md) | NordPass, password manager |
 | [btop](packages/btop/README.md) | btop, terminal resource monitor |
+| [vlc](packages/vlc/README.md) | VLC media player, plays almost any audio and video format |
 | [claude-desktop](packages/claude-desktop/README.md) | Claude Desktop, Claude's desktop app |
 | [herdr](packages/herdr/README.md) | herdr, terminal multiplexer for coding agents, where agents run on the mac |
 | [mermaid-cli](packages/mermaid-cli/README.md) | Mermaid CLI (`mmdc`), renders Mermaid diagrams locally, with a Claude Code skill for small checked diagrams |
