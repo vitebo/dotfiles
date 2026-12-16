@@ -8,6 +8,103 @@ done, and agents resumed in their own conversation after a restart.
 On the mac it's where project work happens, agents included; [tmux](../tmux)
 stays for servers and devcontainers. The two are never nested (see below).
 
+## Usage
+
+`prefix` is `Ctrl+b`: press it, release, then press the key. So `prefix shift+n` is
+`Ctrl+b`, release, `shift+n`. `alt` is the left `option`. Everything also works with
+the mouse (click, drag borders, right-click menus).
+
+A **workspace** is a project (the sidebar lists them), its **tabs** are screens of
+that project, and a tab splits into **panes**, each one a shell or an agent.
+
+```sh
+herdr              # open it (starts its server when needed); prefix q leaves, all keeps running
+hz dotfiles        # go to a project
+claude             # start an agent: the sidebar shows when it needs you
+```
+
+### Open a project or a worktree
+
+| You want | Use |
+| --- | --- |
+| a project you've been to with `cd` | `hz <query>`, eg `hz dotfiles` |
+| a git worktree that exists | `hw <path>`, or just `hw` from its root |
+| the same, picked from a list | `prefix alt+w`, from a workspace of that repo |
+| a new worktree, only as a second checkout | `prefix shift+g` (created in `~/.herdr/worktrees`) |
+| to close the workspaces of removed worktrees | `hwprune` |
+
+`hz`, `hw` and `prefix alt+w` go to the workspace if it's already open, instead of
+opening it twice.
+
+- `hz` asks [zoxide](../zoxide) for the directory, so part of the name is enough.
+  From a terminal outside herdr it also attaches to it; when herdr isn't running, it
+  starts it in that directory (herdr restores its saved workspaces: run `hz` again
+  from inside if another one has the focus).
+- `hw` labels the workspace after the worktree's folder and groups it under the main
+  checkout's, which it opens too when needed. It needs herdr running, and from
+  outside it doesn't attach: run `herdr` after it.
+- `hwprune` looks for workspaces whose worktree folder is gone and closes only those,
+  with whatever still runs in their panes.
+
+A worktree from start to end:
+
+```sh
+git worktree add ../my-app-login -b login   # or the project's own command, see below
+hw ../my-app-login                          # workspace "my-app-login", focused
+# ... work, with its own tabs, panes and agents ...
+git worktree remove ../my-app-login         # or the project's own command
+hwprune                                     # closes its workspace
+```
+
+| Error | Why |
+| --- | --- |
+| `worktree path not found` | `hw` ran in a subfolder: run it from the worktree's root |
+| `not a git repository` | the path isn't in a git repo: use `hz` for other folders |
+| `no herdr server is running` | start it with `herdr`, then run `hw` again |
+| `worktree actions require a workspace inside a Git work tree` | `prefix alt+w` in a workspace that isn't a repo: go to one of the repo's first |
+
+### Worktrees that are full environments
+
+In some projects each worktree is a full environment, with its own stack, created
+and removed by a command of the project. Herdr only shows them: use that command in
+place of `git worktree add` / `remove` above.
+
+- Never remove one with herdr (`herdr worktree remove`, or its `remove_worktree`
+  action): it skips the project's cleanup, and deletes nested repos ignored by git
+  without checking for pending changes. A locked worktree (`git worktree lock`)
+  makes it fail, so leave it locked.
+- To do both steps at once, wrap them in `~/.zshrc.local` (not here, so no project
+  is named in this repo):
+
+  ```sh
+  wt() { my-project worktree new "$1" && hw ~/my-project/worktrees/"$1"; }
+  wtrm() { my-project worktree rm "$1" && hwprune; }
+  ```
+
+### Shortcuts
+
+| Keys | Action |
+| --- | --- |
+| `prefix q` | detach (everything keeps running) |
+| `prefix shift+n` / `prefix shift+g` | new workspace / new workspace on a new git worktree |
+| `prefix alt+w` | pick an existing git worktree of this repo and open it as a workspace |
+| `prefix w` | workspace navigation: `j/k` pick a workspace, `enter` goes there; `h/l` and `ctrl+j/k` panes; `esc` to leave |
+| `prefix g` | goto: every agent and terminal; `b/w/i/d` show blocked / working / idle / done, `/` search, `enter` jumps |
+| `prefix c` / `prefix 1` … `9` / `prefix n` / `p` | new tab / go to tab / next / previous |
+| `prefix v` / `prefix minus` | split side by side / stacked |
+| `prefix h/j/k/l` / `prefix shift+h/j/k/l` | move between / swap panes |
+| `prefix r` | resize mode |
+| `prefix z` / `prefix x` | zoom / close the pane |
+| `prefix shift+p` / `prefix shift+t` / `prefix shift+w` | rename pane / tab / workspace |
+| `prefix a` / `prefix shift+a` | next / previous agent (the sidebar's agents order) |
+| `prefix o` | open the last notification's target |
+| `prefix b` | show / hide the sidebar |
+| `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
+| `prefix alt+g` | lazygit in a popup |
+| `prefix s` / `prefix ?` | settings / all bindings |
+
+## Config
+
 - `~/.config/herdr/config.toml` -> `config/config.toml`: herdr's default config
   (`herdr --default-config`), with these changes marked `dotfiles:`:
   - `onboarding = false`: no first-run flow; its integrations tab would install
@@ -27,7 +124,7 @@ stays for servers and devcontainers. The two are never nested (see below).
     order (navigate mode has no keys for the agents list; unset by default).
   - `prefix alt+w`: pick an existing git worktree and open it as a workspace
     (unset by default). `remove_worktree` stays unset: a worktree that is a full
-    environment is removed by its project's command (see below).
+    environment is removed by its project's command (see above).
   - `prefix alt+g` (left `option` is `alt` in Ghostty): [lazygit](../lazygit) in
     a popup, on the focused pane's repo (`HERDR_ACTIVE_PANE_CWD`); `q` closes it.
   - `ui.tab_bar_right`: the right end of the tab bar shows the mac the panes run
@@ -75,7 +172,7 @@ stays for servers and devcontainers. The two are never nested (see below).
     `herdr agent start`, each closed with its pane once Claude no longer needs
     it. Outside herdr it does nothing.
     The exception is a project whose own command creates worktrees as full
-    environments: each one gets its own workspace (see below).
+    environments: each one gets its own workspace (see above).
     The panes Claude creates follow one layout: a tab is at most a 2×2 grid (4
     panes) and Claude's own pane keeps the full-height left column, so up to two
     panes go next to it, stacked in the right column; a new tab opens only when
@@ -85,36 +182,14 @@ stays for servers and devcontainers. The two are never nested (see below).
     agents view instead of a session. The task isn't passed to `agent start`
     (which would then wait for the whole first turn, and lose the agent's name
     on timeout) but sent with `herdr agent prompt`, so the agents run in parallel.
-- `~/.config/zsh/35-herdr.zsh` -> `config/35-herdr.zsh`: `hz <query>` opens (or
-  goes back to) a workspace in the directory [zoxide](../zoxide) finds, labelled
-  after it, like tmux's `tz`. Outside herdr it then attaches; when herdr isn't
-  running, it starts herdr in that directory (herdr restores its saved
-  workspaces: run `hz` again from inside if another one has the focus).
-  `hw` and `hwprune` open and close the workspaces of git worktrees (see below).
+- `~/.config/zsh/35-herdr.zsh` -> `config/35-herdr.zsh`: `hz` (like tmux's `tz`),
+  `hw` and `hwprune`.
 - Upgrades go through `brew upgrade herdr`; `herdr update` is only for herdr's
   own installer.
 - Not versioned: sessions, logs and layout snapshots (`~/.config/herdr/sessions`,
   `~/.local/state/herdr`). `uninstall.sh` keeps them.
 
 mac only: Claude Code runs on the host, and devcontainers keep tmux.
-
-## Worktrees as environments
-
-For projects where each git worktree is a full environment, with its own stack,
-created and removed by a command of the project; herdr only shows them:
-
-- `hw [path]` opens an existing worktree (its root; default: the current
-  directory) as a workspace labelled after its folder, or goes back to it. Herdr
-  groups it under the main checkout's workspace, opening that one too when needed.
-  `prefix alt+w` does the same from a list.
-- `hwprune` closes the workspaces whose worktree no longer exists: run it after
-  the project's command removes one. Other workspaces stay.
-- Never remove one with herdr (`herdr worktree remove`, or its `remove_worktree`
-  action): it skips the project's cleanup, and deletes nested repos ignored by git
-  without checking for pending changes. A locked worktree (`git worktree lock`)
-  makes it fail, so leave it locked.
-- Wrappers joining a project's command with `hw` / `hwprune` go in
-  `~/.zshrc.local`, not here.
 
 ## herdr and tmux
 
@@ -157,32 +232,6 @@ the rule finds a background session's pane by its title, not `HERDR_PANE_ID`.
 They don't turn on enhanced keys either, so a real `shift+enter` reaches them
 as a plain enter: [ghostty](../ghostty) sends ESC + CR
 for it instead, a new line in Claude Code (also `option+enter` or `ctrl+j`).
-
-## Cheatsheet
-
-`prefix` is `Ctrl+b`: press it, release, then press the key. Everything also
-works with the mouse (click, drag borders, right-click menus).
-
-| Keys | Action |
-| --- | --- |
-| `herdr` | attach to the default session (starts the server when needed) |
-| `prefix q` | detach (everything keeps running) |
-| `prefix shift+n` / `prefix shift+g` | new workspace / new workspace on a new git worktree |
-| `prefix alt+w` | open an existing git worktree as a workspace |
-| `prefix w` | workspace navigation: `j/k` pick a workspace, `enter` goes there; `h/l` and `ctrl+j/k` panes; `esc` to leave |
-| `prefix g` | goto: every agent and terminal; `b/w/i/d` show blocked / working / idle / done, `/` search, `enter` jumps |
-| `prefix c` / `prefix 1` … `9` / `prefix n` / `p` | new tab / go to tab / next / previous |
-| `prefix v` / `prefix minus` | split side by side / stacked |
-| `prefix h/j/k/l` / `prefix shift+h/j/k/l` | move between / swap panes |
-| `prefix r` | resize mode |
-| `prefix z` / `prefix x` | zoom / close the pane |
-| `prefix shift+p` / `prefix shift+t` / `prefix shift+w` | rename pane / tab / workspace |
-| `prefix a` / `prefix shift+a` | next / previous agent (the sidebar's agents order) |
-| `prefix o` | open the last notification's target |
-| `prefix b` | show / hide the sidebar |
-| `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
-| `prefix alt+g` | lazygit in a popup |
-| `prefix s` / `prefix ?` | settings / all bindings |
 
 Prerequisites: none; [claude-code](../claude-code) for the hook, skill and rule,
 [lazygit](../lazygit) for the popup, [jq](../jq) for `hw`, `hwprune` and `hz`,

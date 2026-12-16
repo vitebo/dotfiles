@@ -4,6 +4,26 @@ Installs [delta](https://github.com/dandavison/delta) (`git-delta` package, `del
 command): a syntax-highlighting pager for `git diff`, `git show`, `git log -p`,
 `git add -p`, blame and grep output.
 
+## Usage
+
+Nothing new to type: `git diff`, `git show`, `git log -p` and `git add -p` already go
+through it.
+
+| Keys, in the diff | Action |
+| --- | --- |
+| `n` / `N` | next / previous file |
+| `/` | search |
+| `q` | quit |
+
+Side by side:
+
+```sh
+git -c delta.side-by-side=true diff          # one command
+export DELTA_FEATURES=+side-by-side          # this shell session (`+` alone to undo)
+```
+
+## Config
+
 - `~/.config/git-delta/git-delta.config` -> `config/git-delta.config`: delta's
   recommended git config (pager, `n` / `N` to jump between files, `zdiff3`
   conflicts). Light / dark mode detected from the terminal (lazygit passes it
@@ -14,9 +34,6 @@ command): a syntax-highlighting pager for `git diff`, `git show`, `git log -p`,
   per flavor, and the ANSI colors switch live (root `CLAUDE.md`, "Themes").
 - The git config ([git](../git)) includes that file; git ignores
   the include when it's missing, so git only uses delta where it's installed.
-
-Side by side, for one command: `git -c delta.side-by-side=true diff`, or toggle
-it for the shell session with `export DELTA_FEATURES=+side-by-side` (`+` to undo).
 
 Prerequisites:
 

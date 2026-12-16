@@ -5,10 +5,17 @@ renders [Mermaid](https://mermaid.js.org) diagrams (flowcharts, sequence diagram
 ER diagrams...) to SVG, PNG or PDF, on the machine. Claude Code uses it through
 the `mermaid` skill below.
 
+## Usage
+
 ```sh
 mmdc -i diagram.mmd -o diagram.svg     # or .png / .pdf; -t dark for the dark theme
 mmdc -i notes.md -o notes.out.md       # renders each ```mermaid block of a Markdown file
 ```
+
+Or ask Claude Code, eg "draw the login flow" (or `/mermaid`): it picks a type with you,
+draws it and checks it with `mmdc`.
+
+## Config
 
 - `~/.config/mise/conf.d/mermaid-cli.toml` -> `config/mise.toml`: the CLI as a mise
   tool (`npm:@mermaid-js/mermaid-cli`), installed by `install.sh` with mise's

@@ -2,6 +2,31 @@
 
 Installs [k9s](https://k9scli.io), a terminal UI for Kubernetes clusters.
 
+## Usage
+
+Run `k9s`: it opens on kubectl's current context (`k9s --context <name>` for another).
+Type `:` and a resource to list it, then act on the selected line.
+
+| Keys | Action |
+| --- | --- |
+| `:pod`, `:deploy`, `:svc`... | list a resource; `:pod <namespace>` in a namespace |
+| `:ctx` / `:ns` | switch context / namespace |
+| `/` + text | filter the list (`esc` clears it) |
+| `enter` / `esc` | go into the selected item / back |
+| `l` / `p` | logs / the previous container's logs (after a crash) |
+| `d` / `y` | describe / YAML |
+| `s` | shell in the pod |
+| `shift+f` | port forward |
+| `e` | edit |
+| `ctrl+d` / `ctrl+k` | delete (asks first) / kill (**doesn't ask**) |
+| `?` / `ctrl+a` | keys of this screen / every resource name |
+| `:q` | quit |
+
+On clusters you shouldn't touch, `k9s --readonly` turns off everything that changes
+them.
+
+## Config
+
 - `~/.config/k9s/config.yaml` -> `config/config.yaml`: only our changes (none yet);
   k9s defaults apply for the rest. Linked on its own: `~/.config/k9s` also holds
   k9s state and per-cluster settings (`clusters/`, `aliases.yaml`, `skins/`...).

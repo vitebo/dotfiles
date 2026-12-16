@@ -3,6 +3,41 @@
 [AeroSpace](https://github.com/nikitabobko/AeroSpace): i3-like tiling window
 manager for macOS (brew cask from the author's tap).
 
+## Usage
+
+`alt` is `Option ⌥`. New windows tile by themselves; the keys move the focus, the
+windows and the workspaces.
+
+| Keys | Action |
+| --- | --- |
+| `alt-h/j/k/l` | focus left / down / up / right |
+| `alt-shift-h/j/k/l` | move window |
+| `alt-1` … `alt-9` | go to workspace |
+| `alt-shift-1` … `alt-shift-9` | move window to workspace |
+| `alt-tab` | previous workspace |
+| `alt-shift-tab` | move the workspace to the next monitor |
+| `alt-/` / `alt-,` | tiles / accordion layout (toggles orientation) |
+| `alt--` / `alt-=` | resize |
+| `alt-shift-f` | full screen, on and off |
+| `alt-enter` | new Ghostty window (asks once to let AeroSpace control Ghostty) |
+| `alt-shift-;` | service mode, below |
+
+Service mode takes one key and goes back to normal:
+
+| Key | Action |
+| --- | --- |
+| `esc` | apply config changes: render + reload AeroSpace, reload SketchyBar + JankyBorders |
+| `r` | reset the workspace's layout |
+| `f` | float / tile the window |
+| `backspace` | close every window of the workspace but the focused one |
+| `alt-shift-h/j/k/l` | join the window with the one on that side, in one split |
+
+- Windows as tabs: `alt-,` stacks them, `alt-h/l` goes through them, `alt-/` tiles
+  them again. (`alt-,` twice stacks them vertically: then it's `alt-j/k`.)
+- Layout got messy: `alt-shift-;`, then `r`.
+
+## Config
+
 - `~/.config/aerospace/aerospace.toml`, rendered from `config/aerospace.toml`: AeroSpace's
   default config, with a few changes marked `dotfiles:` (starts at login, reloads
   on save, numbered workspaces only so `alt-<letter>` keeps typing characters
@@ -23,19 +58,5 @@ manager for macOS (brew cask from the author's tap).
 
 First launch: open AeroSpace and grant it the Accessibility permission
 (System Settings → Privacy & Security → Accessibility).
-
-Main bindings (`alt` is `Option ⌥`):
-
-| Keys | Action |
-| --- | --- |
-| `alt-h/j/k/l` | focus left / down / up / right |
-| `alt-shift-h/j/k/l` | move window |
-| `alt-1` … `alt-9` | go to workspace |
-| `alt-shift-1` … `alt-shift-9` | move window to workspace |
-| `alt-/` / `alt-,` | tiles / accordion layout (toggles orientation) |
-| `alt--` / `alt-=` | resize |
-| `alt-tab` | previous workspace |
-| `alt-enter` | new Ghostty window (asks once to let AeroSpace control Ghostty) |
-| `alt-shift-;` | service mode (`esc` render + reload AeroSpace, reload SketchyBar + JankyBorders, `r` reset layout, `f` float/tile) |
 
 mac only: it's a GUI app, and linux is always a devcontainer.

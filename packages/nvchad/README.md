@@ -2,6 +2,42 @@
 
 [NvChad](https://nvchad.com) configuration for Neovim.
 
+## Usage
+
+`space` is the leader key: `space f f` is `space`, `f`, `f`. Press `space` and wait to
+see what can follow it.
+
+| Keys | Action |
+| --- | --- |
+| `space f f` / `space f a` | find a file / including hidden and ignored ones |
+| `space f w` | search text in the project |
+| `space f o` / `space f b` | recent files / open buffers |
+| `ctrl+n` / `space e` | show or hide the file tree / go to it (`g?` shows its keys) |
+| `tab` / `shift+tab` / `space x` | next / previous / close buffer |
+| `ctrl+h/j/k/l` | move between windows |
+| `ctrl+s` | save |
+| `;` | command line, like `:` |
+| `jk` (insert mode) | back to normal mode |
+| `space /` | comment / uncomment the line or selection |
+| `space f m` | format the file |
+| `gd` / `grr` | go to definition / references |
+| `K` / `gra` | documentation / code actions |
+| `space r a` | rename the symbol |
+| `[d` / `]d` | previous / next diagnostic |
+| `alt+i` / `alt+v` | terminal: floating / beside (same key hides it) |
+| `space h` / `space v` | new terminal: below / beside (`ctrl+x` leaves its typing mode) |
+| `space c h` | NvChad's cheatsheet, with every mapping |
+
+NvChad's `alt+h` (terminal below) doesn't reach nvim on the mac:
+[aerospace](../aerospace) takes it.
+
+In the completion menu: `tab` / `shift+tab` move, `enter` accepts, `ctrl+e` closes.
+
+Language servers: `:MasonInstallAll` after the first install. Plugins: `:Lazy sync`,
+then commit the new `lazy-lock.json`.
+
+## Config
+
 - `~/.config/nvim` -> `config/nvim`: the [NvChad starter](https://github.com/NvChad/starter),
   versioned here so changes can be tracked. `lazy-lock.json` pins the plugin versions.
 - Installs the pinned plugins headlessly, so the first launch is ready to use.
@@ -25,8 +61,3 @@ Prerequisites (installed by their own packages, which run first):
 - [tree-sitter](../tree-sitter)
 - [neovim](../neovim)
 - [nerd-font](../nerd-font) (mac; in a devcontainer, the host terminal's font)
-
-After the first install, run `:MasonInstallAll` inside nvim to install the
-language servers and formatters.
-
-Update plugins with `:Lazy sync`, then commit the new `lazy-lock.json`.

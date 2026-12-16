@@ -3,6 +3,23 @@
 [SketchyBar](https://github.com/FelixKratz/SketchyBar): customizable status bar,
 replacing the macOS menu bar (formula from the author's tap).
 
+## Usage
+
+| Click | Action |
+| --- | --- |
+| a workspace | go to it |
+| Slack / AWS VPN | open the app |
+| the sun, moon or half icon | pick Light / Dark / System: every tool follows |
+| the reload button | apply config changes (AeroSpace, JankyBorders and the bar) |
+
+When the focused app's place shows a mode (eg `service`), AeroSpace is waiting for a
+key: `esc` leaves it, reloading the config on the way.
+
+After editing the config: the reload button, `alt-shift-;` then `esc` (AeroSpace's
+service mode reloads both), or `sketchybar --reload`.
+
+## Config
+
 - `~/.config/sketchybar` -> `config/sketchybar`: SketchyBar's demo config, with
   changes marked `dotfiles:`:
   - AeroSpace workspaces (clickable, focused one highlighted, the ones without
@@ -44,9 +61,6 @@ replacing the macOS menu bar (formula from the author's tap).
 
 Setup: hide the macOS menu bar (System Settings → Control Center → Automatically
 hide and show the menu bar → Always), the bar takes its place.
-
-Reload the bar after editing its config: `alt-shift-;` then `esc` (AeroSpace's
-service mode reloads both), or `sketchybar --reload`.
 
 Prerequisites:
 

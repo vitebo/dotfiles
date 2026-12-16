@@ -3,6 +3,23 @@
 Installs [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 (`docker-desktop` cask): the container runtime and the `docker` CLI.
 
+## Usage
+
+| Alias | Command |
+| --- | --- |
+| `dps` / `dpsa` | list running / all containers |
+| `dlo -f <container>` | follow its logs |
+| `dxcit <container> sh` | open a shell in it |
+| `dst` / `drs` / `dstp <container>` | start / restart / stop it |
+| `dils` / `dirm <image>` | list / remove images |
+| `dsts` | live CPU and memory of each container |
+| `dsprune` | delete stopped containers, unused networks, dangling images and build cache (asks first) |
+
+From oh-my-zsh's `docker` plugin ([oh-my-zsh](../oh-my-zsh)); `alias | grep docker` lists
+them all. To browse instead of typing, use [lazydocker](../lazydocker) (`lzd`).
+
+## Config
+
 - mac only: devcontainers don't need docker inside them.
 - Docker Desktop on every mac, rather than a different runtime per machine
   (OrbStack, Rancher Desktop).
@@ -14,8 +31,7 @@ Installs [Docker Desktop](https://www.docker.com/products/docker-desktop/)
   writes itself (`credsStore`, `currentContext`, plugin hooks) and which lists the
   registry logins (`docker login`), per machine like gh's `hosts.yml`.
 - Completions for `docker` / `docker-compose` come with the cask. oh-my-zsh's
-  `docker` plugin ([oh-my-zsh](../oh-my-zsh)) adds aliases (`dps`,
-  `dils`, `dxcit`...), enabled when docker is installed. Skip Docker Desktop's
+  `docker` plugin adds the aliases above, enabled when docker is installed. Skip Docker Desktop's
   "install shell completions" option: it appends a block to `~/.zshrc` (the
   versioned `packages/zsh/config/zshrc`) with a hardcoded home path and a second
   `compinit`, and adds nothing; if it was clicked, revert that file.

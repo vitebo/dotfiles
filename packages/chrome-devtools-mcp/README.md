@@ -5,6 +5,15 @@ and registers it in Claude Code for every project on the machine, so Claude can
 drive Chrome to check UI changes: navigate, click, fill forms, read the console and
 network requests, and take screenshots.
 
+## Usage
+
+Nothing to run: ask Claude, eg "open http://localhost:3000, log in with the test user
+and take a screenshot", "why is this page's request failing?", "check this page on a
+phone's size". It opens its own Chrome window. `/mcp` in a session shows if the server
+is connected.
+
+## Config
+
 - `~/.config/mise/conf.d/chrome-devtools-mcp.toml` -> `config/mise.toml`: the
   server as a mise tool (`npm:chrome-devtools-mcp`), kept across Node.js upgrades.
 - MCP server `chrome-devtools`, user scope: Claude Code keeps user-scope servers

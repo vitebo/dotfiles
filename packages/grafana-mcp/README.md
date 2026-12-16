@@ -4,6 +4,15 @@ Installs [Grafana MCP](https://github.com/grafana/mcp-grafana) (`mcp-grafana`), 
 Claude Code can query Grafana: search dashboards, run Prometheus / Loki queries,
 read alerts and incidents.
 
+## Usage
+
+Once the machine has a server registered (below), ask Claude, eg "which alerts are
+firing in staging?", "find the dashboard about checkout latency", "errors in this
+service's logs in the last hour". `/mcp` in a session shows which servers are
+connected.
+
+## Config
+
 - `~/.config/mise/conf.d/grafana-mcp.toml` -> `config/mise.toml`: the server as a
   mise tool (`github:grafana/mcp-grafana`, the GitHub release binary).
 - Only the binary is installed: each Grafana instance (eg production and staging)

@@ -1,7 +1,11 @@
 # eza
 
 Installs [eza](https://github.com/eza-community/eza), a modern alternative to `ls`,
-and uses it for the listing aliases (one level as a tree):
+and uses it for the listing aliases.
+
+## Usage
+
+One level, as a tree:
 
 | Alias | Lists |
 | --- | --- |
@@ -9,6 +13,16 @@ and uses it for the listing aliases (one level as a tree):
 | `la` | files, including hidden ones |
 | `ll` | long format: permissions, size, user, group, date, git status |
 | `lla` | long format, including hidden files |
+
+They take a path and eza's options:
+
+```sh
+ll src                # another directory
+l --level=3           # three levels deep
+ll --sort=modified    # latest changes last
+```
+
+## Config
 
 - `~/.config/zsh/31-eza.zsh` -> `config/31-eza.zsh`: the aliases, only when `eza` is
   installed. Its `NN` (31) is above [oh-my-zsh](../oh-my-zsh)'s (22), so they replace

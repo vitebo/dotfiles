@@ -100,6 +100,9 @@ DOT_PM=brew bash install.sh work       # force a package manager
 
 ## Packages
 
+Each package's README starts with how to use it (commands, aliases, shortcuts), under
+"Usage", then says what it configures.
+
 | Package | Description |
 | --- | --- |
 | [homebrew](packages/homebrew/README.md) | Homebrew |

@@ -17,6 +17,18 @@ repo should behave is made (structure, conventions, tooling, workflow).
   `install.sh`, `uninstall.sh`, optional `_apt.sh` / `_brew.sh` (and their
   `_apt_uninstall.sh` / `_brew_uninstall.sh`), `config/` and `README.md`.
   Package-specific helpers stay inside the package folder.
+- **READMEs show how to use the package**: a package that gives something to type or
+  press (a command, alias, shortcut, a bar's click) has a `## Usage` section right
+  after its README's intro, before `## Config` (what's installed and why).
+  - The most used entries only, plus how the tool lists all of them; a worked example
+    when a task takes several steps (eg `herdr`'s worktrees). Only what works in this
+    setup (eg not NvChad's `alt+h`, which AeroSpace takes).
+  - An alias or shortcut is explained in its tool's README, also when oh-my-zsh
+    defines it; `oh-my-zsh`'s README has git's and the shell's.
+  - Every entry is checked against the installed tool or our config, and a change to
+    an alias or shortcut updates it in the same change.
+  - Nothing to use (eg `curl`, `nerd-font`, GUI apps without shortcuts of ours): no
+    section.
 - **Every package can be uninstalled**: every package has an `uninstall.sh` that
   undoes everything its `install.sh` did, in reverse order; `_dot_profile_packages`
   refuses a package without one. Any change to an `install.sh` updates its
@@ -437,8 +449,8 @@ repo should behave is made (structure, conventions, tooling, workflow).
    `_dot_unlink` / `_dot_unlink_zsh`, `_dot_select_package_manager || true` +
    `_dot_uninstall_with_package_manager`, plus removing clones / registrations.
 5. Add `_apt.sh` / `_brew.sh` as needed, each with its `_apt_uninstall.sh` /
-   `_brew_uninstall.sh`, a `README.md` (with "Prerequisites"), and a row in the root
-   README table.
+   `_brew_uninstall.sh`, a `README.md` (with "Usage" when there's something to use,
+   and "Prerequisites"), and a row in the root README table.
 6. Add `package <name>` to the profiles of the devices that need it (the `base` / `mac`
    presets when shared), after its prerequisites.
 

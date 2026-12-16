@@ -2,6 +2,30 @@
 
 Installs the [Ghostty](https://ghostty.org) terminal (brew cask).
 
+## Usage
+
+| Keys | Action |
+| --- | --- |
+| `cmd+t` / `cmd+n` | new window (no native tabs, see below); `alt-enter` from any app ([aerospace](../aerospace)) |
+| `cmd+d` / `cmd+shift+d` | split side by side / stacked |
+| `cmd+[` / `cmd+]` | previous / next split |
+| `cmd+shift+enter` | zoom the split in / out |
+| `cmd+w` | close the split or window |
+| `cmd+f`, `cmd+g` / `cmd+shift+g` | search the scrollback, next / previous match |
+| `cmd+↑` / `cmd+↓` | jump to the previous / next command |
+| `cmd+←` / `cmd+→` / `cmd+backspace` | start / end of the line / delete to its start |
+| `cmd+k` | clear the screen |
+| `cmd+=` / `cmd+-` / `cmd+0` | bigger / smaller / default font |
+| `cmd+shift+p` | command palette |
+| `cmd+shift+,` | reload the config |
+| `shift+enter` | new line instead of running or sending |
+| left `option` + key | `alt` shortcuts of terminal apps; the right one types characters |
+
+`ghostty +list-keybinds` lists them all. For splits that survive closing the window,
+use [herdr](../herdr) or [tmux](../tmux).
+
+## Config
+
 - `~/.config/ghostty/config.ghostty` -> `config/config.ghostty`: versioned here so
   changes can be tracked. Ghostty defaults, except:
   - Catppuccin theme, Latte in light mode and Mocha in dark mode, switching live

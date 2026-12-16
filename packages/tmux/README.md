@@ -3,6 +3,56 @@
 Installs [tmux](https://github.com/tmux/tmux), a terminal multiplexer: sessions
 that survive closing the terminal, with windows (tabs) and panes (splits).
 
+## Usage
+
+`prefix` is `Ctrl+b`: press it, release, then press the key.
+
+A **session** is a project that keeps running after you leave it, its **windows** are
+tabs, and a window splits into **panes**.
+
+```sh
+tz dotfiles        # session in the directory zoxide finds, or back to it
+# ... prefix d leaves it running ...
+tl                 # what's running
+ta dotfiles        # come back
+```
+
+| Command | Action |
+| --- | --- |
+| `tz <query>` | open, or go back to, a session in the directory [zoxide](../zoxide) finds, named after it; works inside tmux too |
+| `tds` | open, or go back to, a session for the current directory (from outside tmux) |
+| `ts <name>` / `ta <name>` | new session / attach to one |
+| `tl` | list sessions |
+| `tkss <name>` / `tksv` | kill a session / kill all of them |
+
+All but `tz` come from oh-my-zsh's `tmux` plugin ([oh-my-zsh](../oh-my-zsh)).
+
+| Keys | Action |
+| --- | --- |
+| `prefix d` | detach (the session keeps running; `ta` / `tmux attach` to come back) |
+| `prefix s` | list sessions to switch to |
+| `prefix $` | rename the session |
+| `prefix c` | new window |
+| `prefix 1` … `9` | go to window |
+| `prefix n` / `p` / `Tab` | next / previous / last window |
+| `prefix ,` | rename the window |
+| `prefix %` / `"` | split left-right / top-bottom |
+| `prefix h/j/k/l` | move between panes (or click) |
+| `prefix q` + number | jump to the pane with that number (shown for 3s) |
+| `prefix H/J/K/L` | resize the pane by 5 cells, repeat the key to keep going (or drag the border) |
+| `prefix T` | name the pane, shown in its label (empty: back to the command) |
+| `prefix !` / `prefix B` | move the pane to its own window / bring a window's pane back next to this one (asks for the window number) |
+| `prefix z` | zoom the pane in / out |
+| `prefix x` | close the pane (or `exit`) |
+| `prefix X` | kill the session (asks first); you land in another session |
+| `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
+| `prefix r` | reload the config |
+| `prefix Ctrl-s` / `prefix Ctrl-r` | save / restore sessions (tmux-resurrect) |
+| `prefix a` | menu of Claude Code agents |
+| `prefix ?` | list all bindings |
+
+## Config
+
 - `~/.config/tmux/tmux.conf` -> `config/tmux.conf`: tmux defaults (prefix
   `Ctrl+b`) plus a few essentials marked `dotfiles:` (mouse, numbering from 1,
   splits in the current directory, `prefix h/j/k/l` for panes, `prefix H/J/K/L`
@@ -74,10 +124,6 @@ that survive closing the terminal, with windows (tabs) and panes (splits).
 - `~/.config/zsh/34-tmux.zsh` -> `config/34-tmux.zsh`: `tz <query>` opens (or goes
   back to) a session in the directory [zoxide](../zoxide) finds,
   named after it.
-- oh-my-zsh's `tmux` plugin ([oh-my-zsh](../oh-my-zsh)), when tmux
-  is installed: `ta <name>` attach, `ts <name>` new session, `tl` list, `tds` session
-  named after the current directory, `tkss <name>` kill a session, `tksv` kill all.
-
 - Plugins, through [TPM](https://github.com/tmux-plugins/tpm): `install.sh` clones
   each `@plugin` of `tmux.conf` into `~/.local/share/tmux/plugins` (outside the repo,
   like oh-my-zsh); `prefix + I` / `prefix + U` install / update them by hand.
@@ -95,33 +141,5 @@ that survive closing the terminal, with windows (tabs) and panes (splits).
     minutes, and restores the last save when the tmux server starts, eg the first
     `tmux` after a reboot. The Claude states (bell, check...) aren't restored: they
     come back on each agent's next hook.
-
-## Cheatsheet
-
-`prefix` is `Ctrl+b`: press it, release, then press the key.
-
-| Keys | Action |
-| --- | --- |
-| `prefix d` | detach (the session keeps running; `ta` / `tmux attach` to come back) |
-| `prefix s` | list sessions to switch to |
-| `prefix $` | rename the session |
-| `prefix c` | new window |
-| `prefix 1` … `9` | go to window |
-| `prefix n` / `p` / `Tab` | next / previous / last window |
-| `prefix ,` | rename the window |
-| `prefix %` / `"` | split left-right / top-bottom |
-| `prefix h/j/k/l` | move between panes (or click) |
-| `prefix q` + number | jump to the pane with that number (shown for 3s) |
-| `prefix H/J/K/L` | resize the pane by 5 cells, repeat the key to keep going (or drag the border) |
-| `prefix T` | name the pane, shown in its label (empty: back to the command) |
-| `prefix !` / `prefix B` | move the pane to its own window / bring a window's pane back next to this one (asks for the window number) |
-| `prefix z` | zoom the pane in / out |
-| `prefix x` | close the pane (or `exit`) |
-| `prefix X` | kill the session (asks first); you land in another session |
-| `prefix [` | copy mode: `v` select, `y` copy, `q` quit; also to scroll back |
-| `prefix r` | reload the config |
-| `prefix Ctrl-s` / `prefix Ctrl-r` | save / restore sessions (tmux-resurrect) |
-| `prefix a` | menu of Claude Code agents |
-| `prefix ?` | list all bindings |
 
 Prerequisites: [git](../git) (plugins); [zoxide](../zoxide) for `tz`.

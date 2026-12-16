@@ -3,6 +3,24 @@
 Installs [Claude Code](https://code.claude.com) with the native installer
 (`~/.local/bin/claude`, auto-updates), on mac and linux.
 
+## Usage
+
+| Command | Action |
+| --- | --- |
+| `claude` | new session in the current directory |
+| `claude -c` | continue the latest conversation there |
+| `claude -r` | pick a conversation to resume |
+| `claude --chrome` | session that can drive your real, logged-in Chrome |
+| `claude --bg "<task>"` / `claude agents` | start a session in the background / manage them |
+
+| Keys, in the prompt | Action |
+| --- | --- |
+| `enter` / `shift+enter` | send / new line (`ctrl+j` too) |
+| `esc` | vim's NORMAL mode (`i` goes back to typing) |
+| `/` | commands and skills, eg `/config`, `/model`, `/mermaid` |
+
+Inside [herdr](../herdr) the sidebar shows each session's state.
+
 ## Config shared across machines
 
 The same config is used on every machine (personal and work), whatever account
